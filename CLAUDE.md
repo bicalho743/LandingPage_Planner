@@ -25,7 +25,15 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Todos os botões de cadastro abrem as boas-vindas completas do app (decisão da dona, 25/11/2026).
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
-## Onde paramos (26/11/2026)
+## Onde paramos (30/11/2026, noite)
+- Velocidade (publicado na `main`): o vídeo do tour (8 a 10 MB) só baixa e toca quando chega perto da tela (antes tinha
+  autoPlay e baixava ao abrir a página); `/assets` (nomes com hash) sai com cache de 1 ano + immutable (`server/vite.ts`);
+  saiu o script `replit-dev-banner.js`. Medido: servidor responde em ~0,5 s, planos pagos no Render (não dormem), região
+  Virgínia (a mais perto do Brasil) — o Render não era o gargalo. Fotos grandes sem uso em `client/public`
+  (stressed-woman.png, relaxed-*.png, ~2,5 MB cada) ainda podem ser apagadas.
+- Pendências abaixo (segurança da DATABASE_URL e remetente) continuam.
+
+## Onde paramos antes (26/11/2026)
 - Tudo publicado na `main` (igual à branch `claude/dreamy-bohr-1tib91`). Nada em andamento.
 - Planos na página já com os preços de 23/11/2026: mensal R$ 59,90, trimestral R$ 149,90 e anual R$ 479,90.
   (O README ainda cita os antigos R$ 39,90 / R$ 199,90: vale o código.)

@@ -76,6 +76,9 @@ export function serveStatic(app: Express) {
     );
   }
 
+  // /assets tem o hash no nome (muda a cada build): pode ficar guardado 1 ano no navegador e no Cloudflare.
+  // O resto (index.html, vídeos, imagens sem hash) segue revalidando a cada visita.
+  app.use("/assets", express.static(path.join(distPath, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
   app.use(express.static(distPath));
 
   // Prévia de link (WhatsApp, Instagram, Facebook): os robôs não rodam o React, então leem as tags og:

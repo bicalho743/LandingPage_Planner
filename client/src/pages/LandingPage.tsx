@@ -266,6 +266,18 @@ export default function LandingPage() {
     setTourSom(true);
     rastrear("tour_som", "TourComSom", {}, true);
   };
+  // o tour (8 a 10 MB) só começa a baixar e tocar quando chega perto da tela; sem som, pausa ao sair dela
+  useEffect(() => {
+    const v = tourRef.current;
+    if (!v) return;
+    if (typeof IntersectionObserver === "undefined") { v.play().catch(() => {}); return; }
+    const obs = new IntersectionObserver(([e]) => {
+      if (e.isIntersecting) v.play().catch(() => { /* navegador bloqueou: fica o pôster */ });
+      else if (v.muted) v.pause();
+    }, { rootMargin: "200px 0px", threshold: 0.1 });
+    obs.observe(v);
+    return () => obs.disconnect();
+  }, []);
   const tema = TEMAS[(origemDaVisita().tema || "").toLowerCase()];
   const [heroSubmitting, setHeroSubmitting] = useState(false);
   const [heroMsg, setHeroMsg] = useState("");
@@ -556,7 +568,7 @@ export default function LandingPage() {
         <div className={`lp-tour-video lp-reveal${tourEmPe ? " em-pe" : ""}`} ref={(el) => addRevealRef(el, revealIdx++)}>
           <video ref={tourRef} src={tourEmPe ? "/tour-planner-organiza-vertical.mp4" : "/tour-planner-organizer.mp4"}
                  poster={tourEmPe ? "/tour-planner-organiza-vertical.jpg" : "/tour-planner-organizer.jpg"}
-                 autoPlay muted loop playsInline controls preload="metadata"
+                 muted loop playsInline controls preload="none"
                  onVolumeChange={(e) => { if (!e.currentTarget.muted) setTourSom(true); }}
                  aria-label="Tour rápido pelas telas do Planner Organiza, com narração" />
           {!tourSom && (
