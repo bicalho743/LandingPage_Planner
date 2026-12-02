@@ -1,6 +1,6 @@
 import { useLocation } from "wouter";
 
-// Aplicação principal — a conta é criada lá (7 dias grátis, sem cartão).
+// Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão).
 const APP_URL = "https://plannerorganiza.com.br";
 
 export default function Planos() {
@@ -41,8 +41,8 @@ export default function Planos() {
             <br />no seu negócio
           </h2>
           <p className="lp-section-sub" style={{ margin: "0.75rem auto 0" }}>
-            Acesso completo a tudo, em todos os planos. Teste 7 dias grátis —
-            sem cartão de crédito. Cancele quando quiser.
+            Acesso completo a tudo, em todos os planos. Use 7 dias grátis
+            e cancele quando quiser.
           </p>
         </div>
 
@@ -120,8 +120,8 @@ export default function Planos() {
           textAlign: "center", marginTop: "2.5rem",
           color: "var(--lp-text-light)", fontSize: "0.85rem",
         }}>
-          🔒 Pagamento seguro via Stripe · A conta é criada no sistema com 7 dias
-          grátis, sem cartão — você só escolhe o plano se gostar.
+          🔒 Pagamento seguro via Stripe · A conta e a primeira proposta são
+          grátis; os 7 dias grátis do plano começam com o cartão.
         </p>
       </div>
     </div>

@@ -1,6 +1,6 @@
 import { useEffect } from "react";
 
-// O cadastro acontece na aplicação principal (7 dias grátis, sem cartão).
+// O cadastro acontece na aplicação principal (primeira proposta grátis).
 // Esta rota existe só para compatibilidade com links antigos
 // (/registro?plano=...&email=...) — redireciona imediatamente para o app.
 const APP_URL = "https://plannerorganiza.com.br";
@@ -28,7 +28,7 @@ export default function Registro() {
     }}>
       <h2 style={{ marginBottom: "0.75rem" }}>Levando você para criar sua <em>conta</em>...</h2>
       <p style={{ color: "var(--lp-text-mid)", maxWidth: 420 }}>
-        O cadastro acontece direto no sistema — 7 dias grátis, sem cartão de crédito.
+        O cadastro acontece direto no sistema — a primeira proposta é grátis.
       </p>
       <a
         href={APP_URL}
