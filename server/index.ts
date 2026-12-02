@@ -1,18 +1,10 @@
 import express, { type Request, Response, NextFunction } from "express";
-import { registerRoutes } from "./routes";
+import { createServer } from "http";
 import { setupVite, serveStatic, log } from "./vite";
-import registerRouter from "./register";
-import stripeWebhookRouter from "./stripe-webhook";
-import stripeWebhookFixRouter from "./stripe-webhook-fix";
-import webhookDiretoRouter from "./webhook-direto";
-import webhookFixUserRouter from "./webhook-fixuser";
-import syncUsersRouter from "./sync-users";
-import migrationsRouter from "./migrations";
-import trialRouter from "./trial";
-import stripeTestRouter from "./stripe-test";
-import testeEmailRouter from "./teste-email";
-import { pool, updateDrizzleInstance } from "./db";
+import { addContactToBrevo } from "./brevo";
 
+// Só a página de vendas: sem banco, sem login e sem pagamento. Contas, planos e Stripe ficam no sistema
+// (bicalho743/PlannerOrganizer). A parte antiga (Neon, webhooks, /api/admin) saiu em 02/12/2026.
 const app = express();
 
 // Middleware para forçar HTTPS em produção
@@ -56,18 +48,19 @@ app.use((req: Request, res: Response, next: NextFunction) => {
 // Aplica o middleware de redirecionamento HTTPS
 app.use(forceHttps);
 
-// Webhook configurado para aceitar payload RAW
-// IMPORTANTE: Este middleware deve vir ANTES de express.json()
-console.log("✅ Configurando middleware raw para Stripe webhook");
-app.use("/api/webhooks/stripe", express.raw({ type: "application/json" }));
-app.use("/api/stripe-webhook", express.raw({ type: "application/json" }));
-app.use("/api/stripe-webhook-new", express.raw({ type: "application/json" }));
-app.use("/api/webhook-fixuser", express.raw({ type: "application/json" }));
-app.use("/api/webhook-direto", express.raw({ type: "application/json" }));
+// Endereços da parte antiga, que ainda podem estar em link salvo ou no Google
+const APP = "https://app.plannerorganiza.com.br/";
+const PAGINAS_ANTIGAS: Record<string, string> = {
+  "/home": "/", "/checkout": "/planos", "/login": APP, "/dashboard": APP, "/sincronizar": APP, "/sucesso": APP, "/cancelado": "/planos",
+  "/teste": "/", "/teste-webhook": "/", "/webhook-manual": "/", "/testar-stripe": "/", "/teste-email": "/",
+};
+app.use((req: Request, res: Response, next: NextFunction) => {
+  const destino = PAGINAS_ANTIGAS[req.path];
+  if (destino) return res.redirect(302, destino);
+  next();
+});
 
-// Outros middlewares para parsing de JSON
-app.use(express.json());
-app.use(express.urlencoded({ extended: false }));
+app.use(express.json({ limit: "20kb" }));
 
 // Arquivos do app (Streamlit) para a landing baixar em segundo plano: quem toca em "Continuar" já tem quase tudo no
 // celular e o app abre bem mais rápido na primeira visita. A lista vem do index.html do app (muda quando o Streamlit
@@ -102,116 +95,28 @@ app.get("/api/app-assets", async (_req: Request, res: Response) => {
   }
 });
 
-// Registrando os novos routers
-app.use(registerRouter);
-app.use(stripeWebhookRouter);
-app.use(stripeWebhookFixRouter); // Novo webhook com correções
-app.use(webhookDiretoRouter); // Router do webhook direto para Stripe
-app.use(webhookFixUserRouter); // Nova implementação do webhook para criar usuário
-app.use(syncUsersRouter);
-app.use(migrationsRouter);
-app.use(trialRouter);
-app.use(stripeTestRouter); // Endpoints para testar o Stripe
-app.use(testeEmailRouter); // Endpoint para testar envio de emails
-console.log("✅ Routers de registro, webhooks do Stripe, sincronização de usuários, trial e migração adicionados");
-
-app.use((req, res, next) => {
-  const start = Date.now();
-  const path = req.path;
-  let capturedJsonResponse: Record<string, any> | undefined = undefined;
-
-  const originalResJson = res.json;
-  res.json = function (bodyJson, ...args) {
-    capturedJsonResponse = bodyJson;
-    return originalResJson.apply(res, [bodyJson, ...args]);
-  };
-
-  res.on("finish", () => {
-    const duration = Date.now() - start;
-    if (path.startsWith("/api")) {
-      let logLine = `${req.method} ${path} ${res.statusCode} in ${duration}ms`;
-      if (capturedJsonResponse) {
-        logLine += ` :: ${JSON.stringify(capturedJsonResponse)}`;
-      }
-
-      if (logLine.length > 80) {
-        logLine = logLine.slice(0, 79) + "…";
-      }
-
-      log(logLine);
-    }
-  });
-
-  next();
+// Contato deixado na página: vai para a lista do Brevo. Responde na hora para não segurar a ida ao cadastro.
+app.post("/api/leads", (req: Request, res: Response) => {
+  const name = String(req.body?.name || "").trim().slice(0, 120);
+  const email = String(req.body?.email || "").trim().slice(0, 200);
+  if (!name || !email) return res.status(400).json({ success: false, message: "Nome e e-mail são obrigatórios." });
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return res.status(400).json({ success: false, message: "Formato de e-mail inválido." });
+  res.status(200).json({ success: true, message: "Lead recebido com sucesso!" });
+  addContactToBrevo(name, email).catch(() => console.error("❌ Lead não enviado ao Brevo"));
 });
 
-(async () => {
-  // Função para aplicar migrações automaticamente
-  async function applyMigrations() {
-    try {
-      console.log('⏳ Aplicando migrações do banco de dados...');
-      
-      // 1. Verificar se a coluna 'status' existe na tabela 'users'
-      const checkStatusColumn = `
-        SELECT column_name 
-        FROM information_schema.columns 
-        WHERE table_name = 'users' 
-        AND column_name = 'status'
-      `;
-      
-      const statusExists = await pool.query(checkStatusColumn);
-      
-      if (statusExists.rows.length === 0) {
-        console.log('⏳ Adicionando coluna status à tabela users...');
-        // Adicionar coluna status
-        await pool.query(`
-          ALTER TABLE users 
-          ADD COLUMN status TEXT NOT NULL DEFAULT 'pendente'
-        `);
-        console.log('✅ Coluna status adicionada com sucesso!');
-      } else {
-        console.log('✅ Coluna status já existe na tabela users.');
-      }
-      
-      // 2. Verificar se a coluna 'senha_hash' existe na tabela 'users'
-      const checkSenhaHashColumn = `
-        SELECT column_name 
-        FROM information_schema.columns 
-        WHERE table_name = 'users' 
-        AND column_name = 'senha_hash'
-      `;
-      
-      const senhaHashExists = await pool.query(checkSenhaHashColumn);
-      
-      if (senhaHashExists.rows.length === 0) {
-        console.log('⏳ Adicionando coluna senha_hash à tabela users...');
-        // Adicionar coluna senha_hash
-        await pool.query(`
-          ALTER TABLE users 
-          ADD COLUMN senha_hash TEXT DEFAULT ''
-        `);
-        console.log('✅ Coluna senha_hash adicionada com sucesso!');
-      } else {
-        console.log('✅ Coluna senha_hash já existe na tabela users.');
-      }
-      
-      console.log('✅ Migrações aplicadas com sucesso!');
-    } catch (error) {
-      console.error('❌ Erro ao aplicar migrações:', error);
-    }
-  }
+// Qualquer outro endereço /api não existe (antes caía nas rotas antigas ou na página)
+app.use("/api", (_req: Request, res: Response) => res.status(404).json({ message: "Não encontrado" }));
 
-  // Aplicar migrações antes de iniciar o servidor
-  await applyMigrations();
-  
-  const server = await registerRoutes(app);
+(async () => {
+  const server = createServer(app);
 
   app.use((err: any, _req: Request, res: Response, _next: NextFunction) => {
     const status = err.status || err.statusCode || 500;
     const message = err.message || "Internal Server Error";
 
-    res.status(status).json({ message });
-    throw err;
+    console.error("Erro:", err?.message);
+    res.status(status).json({ message: status < 500 ? message : "Erro interno" });
   });
 
   if (app.get("env") === "development") {
