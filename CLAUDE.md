@@ -25,7 +25,16 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Todos os botões de cadastro abrem as boas-vindas completas do app (decisão da dona, 25/11/2026).
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
-## Onde paramos (30/11/2026, noite)
+## Onde paramos (02/12/2026) — LER PRIMEIRO
+- **A página não tem mais banco, login nem pagamento próprios** (no ar em 02/12). Saíram o Neon, o Firebase, os webhooks antigos do Stripe e
+  as rotas de conta. Motivo: `/api/admin/users` estava aberto, sem senha. Contas e planos ficam só no PlannerOrganizer.
+- `server/index.ts` faz só: redirecionamentos (inclusive das páginas antigas, `PAGINAS_ANTIGAS`), `GET /api/app-assets`, `POST /api/leads`
+  (manda o contato ao Brevo). Qualquer outro `/api` responde 404. Não recriar rota que devolva dados de clientes.
+- **Falta a dona:** apagar o projeto no painel do Neon (a página já não usa) e, no Render, as variáveis que sobraram desta página
+  (`DATABASE_URL` e as de Stripe e Firebase). **Manter `BREVO_API_KEY`**. A senha antiga do Neon continua no histórico do Git, que é público:
+  só deixa de valer quando o projeto for apagado ou a senha trocada.
+
+## Onde paramos antes (30/11/2026, noite)
 - Velocidade (publicado na `main`): o vídeo do tour (8 a 10 MB) só baixa e toca quando chega perto da tela (antes tinha
   autoPlay e baixava ao abrir a página); `/assets` (nomes com hash) sai com cache de 1 ano + immutable (`server/vite.ts`);
   saiu o script `replit-dev-banner.js`. Medido: servidor responde em ~0,5 s, planos pagos no Render (não dormem), região
@@ -33,19 +42,15 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   (stressed-woman.png, relaxed-*.png, ~2,5 MB cada) ainda podem ser apagadas.
 - **Branch `claude/cartao-apos-proposta` (02/12, não publicada)**: troca os textos "7 dias grátis, sem cartão" da página, de /planos e de
   /registro. Só levar para a `main` na mesma hora em que ligar `CARTAO_APOS_PROPOSTA=1` no site (ver o CLAUDE.md do PlannerOrganizer).
-- Pendências abaixo (segurança da DATABASE_URL e remetente) continuam.
 
 ## Onde paramos antes (26/11/2026)
 - Tudo publicado na `main` (igual à branch `claude/dreamy-bohr-1tib91`). Nada em andamento.
 - Planos na página já com os preços de 23/11/2026: mensal R$ 59,90, trimestral R$ 149,90 e anual R$ 479,90.
   (O README ainda cita os antigos R$ 39,90 / R$ 199,90: vale o código.)
 - Páginas /indique e /indique/termos (programa de afiliadas, 25% por 12 meses) estão no ar.
-- **URGENTE (segurança):** `server/db.ts` (linha 8) e alguns `.md` de instruções do Render trazem a `DATABASE_URL`
-  do Neon **com a senha**, e o repositório é **público**. Falta: trocar a senha no Neon, colocar a nova só na variável
-  `DATABASE_URL` do Render e tirar a senha do código (ela continua no histórico do Git, por isso a troca é obrigatória).
 - **Remetente dos e-mails (pendente):** a branch `claude/remetente-candeiatec` (fora da `main`) troca o remetente de
   `contato@plannerorganiza.com.br` (API do Brevo, `server/brevo.ts`) e `suporte@plannerpro.com` (SMTP,
-  `server/routes.ts`, domínio que não é nosso) para `contato@candeiatec.com.br`. **Só levar para a `main` depois** de o
+  `server/routes.ts`, que já saiu em 02/12) para `contato@candeiatec.com.br`. **Só levar para a `main` depois** de o
   remetente estar verificado no Brevo (de preferência com o domínio candeiatec.com.br autenticado), senão os e-mails param.
 - 19/11: contatos públicos (Suporte, Excluir conta, rodapé, cancelamento, formulário) passaram a usar
   `contato@candeiatec.com.br`, o contato único dos apps da Candeia Tec.
