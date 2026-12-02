@@ -31,6 +31,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   saiu o script `replit-dev-banner.js`. Medido: servidor responde em ~0,5 s, planos pagos no Render (não dormem), região
   Virgínia (a mais perto do Brasil) — o Render não era o gargalo. Fotos grandes sem uso em `client/public`
   (stressed-woman.png, relaxed-*.png, ~2,5 MB cada) ainda podem ser apagadas.
+- **Branch `claude/cartao-apos-proposta` (02/12, não publicada)**: troca os textos "7 dias grátis, sem cartão" da página, de /planos e de
+  /registro. Só levar para a `main` na mesma hora em que ligar `CARTAO_APOS_PROPOSTA=1` no site (ver o CLAUDE.md do PlannerOrganizer).
 - Pendências abaixo (segurança da DATABASE_URL e remetente) continuam.
 
 ## Onde paramos antes (26/11/2026)
