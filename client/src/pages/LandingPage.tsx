@@ -1,7 +1,7 @@
 import TelasReais from "@/components/TelasReais";
 import { useState, useEffect, useRef } from "react";
 
-// Aplicação principal — a conta é criada lá (7 dias grátis, sem cartão)
+// Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão)
 // e é lá que ficam login, trial, assinatura e todos os dados.
 const APP_URL = "https://app.plannerorganiza.com.br";
 // App Android na Google Play. O referrer leva as UTMs da visita (o Play Console separa as
@@ -377,7 +377,7 @@ export default function LandingPage() {
     },
     {
       q: "Como funciona o período de teste?",
-      a: "Você tem 7 dias para usar o sistema completo gratuitamente, sem precisar cadastrar cartão de crédito. Se gostar, escolhe o plano ideal e continua. Se não gostar, simplesmente não assina.",
+      a: "Criar a conta e fazer a sua primeira proposta, com PDF, é grátis e não pede cartão. Para usar o sistema completo, você escolhe um plano, cadastra o cartão e tem 7 dias grátis. A data e o valor da primeira cobrança aparecem antes de confirmar, e nada é cobrado se você cancelar até lá.",
     },
     {
       q: "Posso personalizar as propostas com meu logo?",
@@ -432,7 +432,7 @@ export default function LandingPage() {
           ) : (
             <h1 className="lp-bv-bordao">A casa delas em <em>ordem</em>.<br />O seu negócio <em>também</em>.</h1>
           )}
-          <p className="lp-bv-prova">Preço, proposta e clientes num lugar só · <b>7 dias grátis, sem cartão</b></p>
+          <p className="lp-bv-prova">Preço, proposta e clientes num lugar só · <b>comece grátis</b></p>
           <button className="lp-btn-primary lp-bv-continuar" onClick={() => irParaCadastro("hero")}>Continuar</button>
           <a className="lp-bv-entrar" href={`${APP_URL}/?entrar=1`}
              onClick={(e) => { rastrear("entrar", "CliqueEntrar", { origem: "hero" }, true); e.currentTarget.href = linkEntrar(); mostrarAbrindo(); }}>
@@ -706,7 +706,7 @@ export default function LandingPage() {
         </div>
         <div className="lp-t-grid">
           {[
-            { icone: "🗓️", titulo: "7 dias grátis, sem cartão", texto: "Use tudo antes de decidir. Se não for para você, é só não assinar: nada é cobrado." },
+            { icone: "🗓️", titulo: "Primeira proposta grátis", texto: "Depois, use tudo por 7 dias grátis. Se não for para você, é só cancelar antes do fim: nada é cobrado." },
             { icone: "💬", titulo: "Suporte de gente de verdade", texto: "Ficou com dúvida? Fale no WhatsApp com quem conhece o app, não com um robô." },
             { icone: "🔒", titulo: "Seus dados protegidos", texto: "Seguimos a LGPD. Os dados das suas clientes ficam guardados com segurança e nunca são vendidos." },
             { icone: "↩️", titulo: "Cancele quando quiser", texto: "Sem fidelidade e sem multa. Você cancela pela sua conta, sem precisar pedir para ninguém." },
@@ -735,7 +735,7 @@ export default function LandingPage() {
           <h2>Custa menos que <em>30 minutos</em><br />do seu trabalho por mês</h2>
           <p className="lp-section-sub" style={{ margin: "0 auto" }}>
             Acesso completo em todos os planos. A diferença está só no compromisso e no quanto você economiza.
-            Comece com 7 dias grátis, sem cartão de crédito.
+            Faça a primeira proposta grátis e use tudo por 7 dias antes de pagar.
           </p>
         </div>
         <div className="lp-pricing-grid tres">
@@ -814,7 +814,7 @@ export default function LandingPage() {
         </div>
 
         <div className="lp-sem-risco lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
-          <strong>7 dias grátis, sem cartão.</strong> Use o Planner completo com as suas clientes reais.
+          <strong>7 dias grátis.</strong> Use o Planner completo com as suas clientes reais e cancele antes do fim se não quiser continuar.
           Se não fizer sentido, é só não assinar. Depois de assinar, você cancela quando quiser, sem multa e sem fidelidade.
         </div>
         <p className="lp-conta">Faça a conta: um orçamento a mais fechado no ano já paga o plano anual inteiro.</p>
@@ -880,7 +880,7 @@ export default function LandingPage() {
         <h2>Pronta para se sentir<br />profissional de verdade?</h2>
         <p>
           Organize o seu negócio com o mesmo cuidado que você dedica aos espaços das suas clientes.
-          Comece grátis hoje — sem cartão, sem compromisso.
+          Comece hoje: a sua primeira proposta é grátis.
         </p>
         <div className="lp-footer-cta-actions">
           <button className="lp-btn-white" onClick={() => irParaCadastro("rodape")}>
