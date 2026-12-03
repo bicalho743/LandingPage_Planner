@@ -227,7 +227,7 @@ if (typeof window !== "undefined") {
 }
 
 // Baixa em segundo plano os arquivos do app (Streamlit): na primeira visita eram ~85 arquivos em duas levas antes da
-// 1ª tela. Com eles já no celular, "Continuar" abre o app bem mais rápido. Só depois que a landing terminou de carregar,
+// 1ª tela. Com eles já no celular, o botão principal abre o app bem mais rápido. Só depois que a landing terminou de carregar,
 // e não em conexão econômica.
 function preaquecerApp() {
   const nav = navigator as any;
@@ -405,8 +405,8 @@ export default function LandingPage() {
           Planner <span>Organiza</span>
         </a>
         <nav className="lp-nav">
-          <a href="#cleo" onClick={(e) => { e.preventDefault(); scrollTo("cleo"); }}>Cléo</a>
           <a href="#experimente" onClick={(e) => { e.preventDefault(); scrollTo("experimente"); }}>Telas reais</a>
+          <a href="#cleo" onClick={(e) => { e.preventDefault(); scrollTo("cleo"); }}>Cléo</a>
           <a href="#funcionalidades" onClick={(e) => { e.preventDefault(); scrollTo("funcionalidades"); }}>Funcionalidades</a>
           <a href="#planos" onClick={(e) => { e.preventDefault(); scrollTo("planos"); }}>Planos</a>
           <a href="#compromissos" onClick={(e) => { e.preventDefault(); scrollTo("compromissos"); }}>Compromissos</a>
@@ -433,7 +433,7 @@ export default function LandingPage() {
             <h1 className="lp-bv-bordao">A casa delas em <em>ordem</em>.<br />O seu negócio <em>também</em>.</h1>
           )}
           <p className="lp-bv-prova">Preço, proposta e clientes num lugar só · <b>comece grátis</b></p>
-          <button className="lp-btn-primary lp-bv-continuar" onClick={() => irParaCadastro("hero")}>Continuar</button>
+          <button className="lp-btn-primary lp-bv-continuar" onClick={() => irParaCadastro("hero")}>Criar minha proposta grátis</button>
           <a className="lp-bv-entrar" href={`${APP_URL}/?entrar=1`}
              onClick={(e) => { rastrear("entrar", "CliqueEntrar", { origem: "hero" }, true); e.currentTarget.href = linkEntrar(); mostrarAbrindo(); }}>
             Já tem conta? <b>Entrar</b>
@@ -456,66 +456,6 @@ export default function LandingPage() {
         <div className="lp-trust-item">🏆 <strong>Proposta em</strong> &nbsp;menos de 5 minutos</div>
         <div className="lp-trust-item">💳 <strong>Cancele quando quiser</strong> &nbsp;sem burocracia</div>
       </div>
-
-      {/* ── CLÉO: assistente de voz (novidade, em fase de testes) ── */}
-      <section className="lp-cleo" id="cleo">
-        <div className="lp-cleo-texto lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
-          <div className="lp-section-eyebrow">Novidade no app <span className="lp-previa">Prévia</span></div>
-          <h2>Fale com a <em>Cléo</em>.<br />Ela marca na sua agenda.</h2>
-          <p className="lp-section-sub">
-            A Cléo é a assistente de voz da Agenda do Planner Organiza. Você fala o compromisso do jeito que fala com
-            uma amiga, ela deixa tudo preenchido. Você só confere e diz <strong>"salvar"</strong>.
-          </p>
-          <ul className="lp-cleo-frases">
-            <li>“Marca a Ana na sexta às 14h”</li>
-            <li>“Visita na casa da Carla amanhã às 9h”</li>
-            <li>“Retorno com a Bia dia 10 às 16h”</li>
-            <li>“Reunião com a arquiteta quinta às 11h”</li>
-          </ul>
-          <ul className="lp-proposal-points">
-            <li>Abre o compromisso já preenchido: dia, hora, cliente e local</li>
-            <li>Corrige por voz: “muda o valor para 500”, “passa para as 15h”</li>
-            <li>Nada é gravado sem a sua confirmação</li>
-            <li>Em português, no celular, com o microfone do próprio aparelho</li>
-            <li>Inclusa no <strong>Plano Pro</strong>, mensal ou anual</li>
-          </ul>
-          <button className="lp-proposal-cta" onClick={() => irParaCadastro("cleo")}>
-            Quero testar a Cléo
-          </button>
-          <p className="lp-cleo-nota">
-            Em fase de testes: ela ainda está aprendendo e evolui a cada atualização do app. Confira sempre o que foi
-            preenchido antes de salvar. Para entender o pedido, o texto falado e os nomes das clientes são enviados a um
-            serviço de inteligência artificial.
-          </p>
-        </div>
-
-        <div className="lp-cleo-cel lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)} aria-hidden="true">
-          <div className="lp-cleo-tela">
-            <div className="lp-cleo-topo"><span>Cléo</span><span className="lp-previa">Prévia</span></div>
-            <div className="lp-cleo-bolha eu">Marca a Ana na sexta às 14h</div>
-            <div className="lp-cleo-bolha ela">Abri o compromisso com a Ana. Confere e me diz “salvar”.</div>
-            <div className="lp-cleo-form">
-              <p className="lp-cleo-form-titulo">Novo compromisso</p>
-              <div><span>Título</span><b>Visita</b></div>
-              <div><span>Dia</span><b>20/11/2026</b></div>
-              <div><span>Hora</span><b>14:00</b></div>
-              <div><span>Cliente</span><b>Ana Souza</b></div>
-              <div className="lp-cleo-salvar">Salvar</div>
-            </div>
-            <div className="lp-cleo-mic"><span>🎙️</span></div>
-          </div>
-        </div>
-
-        <div className="lp-novidades lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
-          <p className="lp-novidades-titulo">Também novo no app</p>
-          <ul>
-            <li><b>Resumo do dia no celular</b>Todo dia de manhã, o que fazer hoje, sem abrir o app.</li>
-            <li><b>Assine pelo celular</b>Pague direto na Google Play ou na App Store, no mesmo plano do site.</li>
-            <li><b>Entrar com Google ou Apple</b>Cadastro em poucos toques, sem criar senha.</li>
-            <li><b>Aniversários e retornos</b>Na agenda, com o WhatsApp da cliente a um toque.</li>
-          </ul>
-        </div>
-      </section>
 
       {/* ── DORES ── */}
       <div className="lp-pains" id="dores">
@@ -576,6 +516,66 @@ export default function LandingPage() {
               <span aria-hidden="true">🔊</span> Ativar som
             </button>
           )}
+        </div>
+      </section>
+
+      {/* ── CLÉO: assistente de voz (novidade, em fase de testes) ── */}
+      <section className="lp-cleo" id="cleo">
+        <div className="lp-cleo-texto lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
+          <div className="lp-section-eyebrow">Novidade no app <span className="lp-previa">Prévia</span></div>
+          <h2>Fale com a <em>Cléo</em>.<br />Ela marca na sua agenda.</h2>
+          <p className="lp-section-sub">
+            A Cléo é a assistente de voz da Agenda do Planner Organiza. Você fala o compromisso do jeito que fala com
+            uma amiga, ela deixa tudo preenchido. Você só confere e diz <strong>"salvar"</strong>.
+          </p>
+          <ul className="lp-cleo-frases">
+            <li>“Marca a Ana na sexta às 14h”</li>
+            <li>“Visita na casa da Carla amanhã às 9h”</li>
+            <li>“Retorno com a Bia dia 10 às 16h”</li>
+            <li>“Reunião com a arquiteta quinta às 11h”</li>
+          </ul>
+          <ul className="lp-proposal-points">
+            <li>Abre o compromisso já preenchido: dia, hora, cliente e local</li>
+            <li>Corrige por voz: “muda o valor para 500”, “passa para as 15h”</li>
+            <li>Nada é gravado sem a sua confirmação</li>
+            <li>Em português, no celular, com o microfone do próprio aparelho</li>
+            <li>Inclusa no <strong>Plano Pro</strong>, mensal ou anual</li>
+          </ul>
+          <button className="lp-proposal-cta" onClick={() => irParaCadastro("cleo")}>
+            Quero testar a Cléo
+          </button>
+          <p className="lp-cleo-nota">
+            Em fase de testes: ela ainda está aprendendo e evolui a cada atualização do app. Confira sempre o que foi
+            preenchido antes de salvar. Para entender o pedido, o texto falado e os nomes das clientes são enviados a um
+            serviço de inteligência artificial.
+          </p>
+        </div>
+
+        <div className="lp-cleo-cel lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)} aria-hidden="true">
+          <div className="lp-cleo-tela">
+            <div className="lp-cleo-topo"><span>Cléo</span><span className="lp-previa">Prévia</span></div>
+            <div className="lp-cleo-bolha eu">Marca a Ana na sexta às 14h</div>
+            <div className="lp-cleo-bolha ela">Abri o compromisso com a Ana. Confere e me diz “salvar”.</div>
+            <div className="lp-cleo-form">
+              <p className="lp-cleo-form-titulo">Novo compromisso</p>
+              <div><span>Título</span><b>Visita</b></div>
+              <div><span>Dia</span><b>20/11/2026</b></div>
+              <div><span>Hora</span><b>14:00</b></div>
+              <div><span>Cliente</span><b>Ana Souza</b></div>
+              <div className="lp-cleo-salvar">Salvar</div>
+            </div>
+            <div className="lp-cleo-mic"><span>🎙️</span></div>
+          </div>
+        </div>
+
+        <div className="lp-novidades lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
+          <p className="lp-novidades-titulo">Também novo no app</p>
+          <ul>
+            <li><b>Resumo do dia no celular</b>Todo dia de manhã, o que fazer hoje, sem abrir o app.</li>
+            <li><b>Assine pelo celular</b>Pague direto na Google Play ou na App Store, no mesmo plano do site.</li>
+            <li><b>Entrar com Google ou Apple</b>Cadastro em poucos toques, sem criar senha.</li>
+            <li><b>Aniversários e retornos</b>Na agenda, com o WhatsApp da cliente a um toque.</li>
+          </ul>
         </div>
       </section>
 
@@ -732,7 +732,7 @@ export default function LandingPage() {
       <section className="lp-section lp-pricing" id="planos">
         <div style={{ marginBottom: "3.5rem" }} className="lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
           <div className="lp-section-eyebrow">Planos</div>
-          <h2>Custa menos que <em>30 minutos</em><br />do seu trabalho por mês</h2>
+          <h2>Cobre o preço certo e trabalhe como<br /><em>a profissional que você já é</em></h2>
           <p className="lp-section-sub" style={{ margin: "0 auto" }}>
             Acesso completo em todos os planos. A diferença está só no compromisso e no quanto você economiza.
             Faça a primeira proposta grátis e use tudo por 7 dias antes de pagar.
@@ -815,7 +815,7 @@ export default function LandingPage() {
 
         <div className="lp-sem-risco lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
           <strong>7 dias grátis.</strong> Use o Planner completo com as suas clientes reais e cancele antes do fim se não quiser continuar.
-          Se não fizer sentido, é só não assinar. Depois de assinar, você cancela quando quiser, sem multa e sem fidelidade.
+          Depois, você também cancela quando quiser, sem multa e sem fidelidade.
         </div>
         <p className="lp-conta">Faça a conta: um orçamento a mais fechado no ano já paga o plano anual inteiro.</p>
       </section>
@@ -884,7 +884,7 @@ export default function LandingPage() {
         </p>
         <div className="lp-footer-cta-actions">
           <button className="lp-btn-white" onClick={() => irParaCadastro("rodape")}>
-            Começar 7 dias grátis
+            Criar minha proposta grátis
           </button>
           <BotoesApp origem="rodape" claro />
           <a href="https://wa.me/5531987428641" className="lp-btn-outline-white" target="_blank" rel="noreferrer">

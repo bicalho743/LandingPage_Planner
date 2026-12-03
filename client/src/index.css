@@ -1529,3 +1529,9 @@ body.lp-abrindo .lp-abrindo-giro { display: block; }
   .tr-wrap { grid-template-areas: "intro" "palco" "lista"; row-gap: 1.2rem; }
   .tr-wrap .tr-cel { width: 260px; }
 }
+
+/* celular: o botão "Criar minha proposta grátis" aparece na primeira tela, sem rolar (03/12/2026) */
+@media (max-width: 640px) {
+  .lp-cel-real .lp-cel-tela { aspect-ratio: auto; height: min(270px, 34vh); }
+  .lp-hero.lp-hero-com-foto h1.lp-bv-bordao { font-size: clamp(1.75rem, 8.6vw, 2.2rem); line-height: 1.12; }
+}
