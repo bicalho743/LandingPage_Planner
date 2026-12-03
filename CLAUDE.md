@@ -25,14 +25,16 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Todos os botões de cadastro abrem as boas-vindas completas do app (decisão da dona, 25/11/2026).
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
-## Onde paramos (02/12/2026) — LER PRIMEIRO
+## Onde paramos (03/12/2026) — LER PRIMEIRO
+- **No ar em 03/12:** textos do cartão depois da proposta (sem "sem cartão"; a branch `claude/cartao-apos-proposta` já entrou na `main`), ligados
+  junto com `CARTAO_APOS_PROPOSTA=1` no site. Se um for desligado, o outro volta também.
+- Ajustes da crítica à página: botão do topo e do fim "Criar minha proposta grátis" (visível sem rolar no celular), Cléo depois das telas reais e do vídeo,
+  título dos planos "Cobre o preço certo e trabalhe como a profissional que você já é". Sem urgência falsa. Faltam depoimentos reais (a dona junta).
+- A dona apagou o projeto no Neon (03/12). Faltam só as variáveis que sobraram no Render desta página (manter `BREVO_API_KEY`).
 - **A página não tem mais banco, login nem pagamento próprios** (no ar em 02/12). Saíram o Neon, o Firebase, os webhooks antigos do Stripe e
   as rotas de conta. Motivo: `/api/admin/users` estava aberto, sem senha. Contas e planos ficam só no PlannerOrganizer.
 - `server/index.ts` faz só: redirecionamentos (inclusive das páginas antigas, `PAGINAS_ANTIGAS`), `GET /api/app-assets`, `POST /api/leads`
   (manda o contato ao Brevo). Qualquer outro `/api` responde 404. Não recriar rota que devolva dados de clientes.
-- **Falta a dona:** apagar o projeto no painel do Neon (a página já não usa) e, no Render, as variáveis que sobraram desta página
-  (`DATABASE_URL` e as de Stripe e Firebase). **Manter `BREVO_API_KEY`**. A senha antiga do Neon continua no histórico do Git, que é público:
-  só deixa de valer quando o projeto for apagado ou a senha trocada.
 
 ## Onde paramos antes (30/11/2026, noite)
 - Velocidade (publicado na `main`): o vídeo do tour (8 a 10 MB) só baixa e toca quando chega perto da tela (antes tinha
@@ -40,8 +42,6 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   saiu o script `replit-dev-banner.js`. Medido: servidor responde em ~0,5 s, planos pagos no Render (não dormem), região
   Virgínia (a mais perto do Brasil) — o Render não era o gargalo. Fotos grandes sem uso em `client/public`
   (stressed-woman.png, relaxed-*.png, ~2,5 MB cada) ainda podem ser apagadas.
-- **Branch `claude/cartao-apos-proposta` (02/12, não publicada)**: troca os textos "7 dias grátis, sem cartão" da página, de /planos e de
-  /registro. Só levar para a `main` na mesma hora em que ligar `CARTAO_APOS_PROPOSTA=1` no site (ver o CLAUDE.md do PlannerOrganizer).
 
 ## Onde paramos antes (26/11/2026)
 - Tudo publicado na `main` (igual à branch `claude/dreamy-bohr-1tib91`). Nada em andamento.
