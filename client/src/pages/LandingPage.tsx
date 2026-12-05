@@ -389,7 +389,7 @@ export default function LandingPage() {
     },
     {
       q: "Tem suporte em português?",
-      a: "Sim, 100% em português. O suporte é feito por humanos (não bots) via WhatsApp, em qualquer plano.",
+      a: "Sim, 100% em português. O suporte é pelo WhatsApp, em qualquer plano. A Clara, nossa assistente virtual, conhece o app de ponta a ponta e responde em poucos minutos. Se for um problema técnico, a nossa equipe assume.",
     },
   ];
 
@@ -452,7 +452,7 @@ export default function LandingPage() {
       {/* ── TRUST BAR ── */}
       <div className="lp-trust-bar">
         <div className="lp-trust-item">🔒 <strong>Dados seguros</strong> &nbsp;LGPD compliant</div>
-        <div className="lp-trust-item">⚡ <strong>Suporte humano</strong> &nbsp;via WhatsApp</div>
+        <div className="lp-trust-item">⚡ <strong>Suporte rápido</strong> &nbsp;via WhatsApp</div>
         <div className="lp-trust-item">🏆 <strong>Proposta em</strong> &nbsp;menos de 5 minutos</div>
         <div className="lp-trust-item">💳 <strong>Cancele quando quiser</strong> &nbsp;sem burocracia</div>
       </div>
@@ -707,7 +707,7 @@ export default function LandingPage() {
         <div className="lp-t-grid">
           {[
             { icone: "🗓️", titulo: "Primeira proposta grátis", texto: "Depois, use tudo por 7 dias grátis. Se não for para você, é só cancelar antes do fim: nada é cobrado." },
-            { icone: "💬", titulo: "Suporte de gente de verdade", texto: "Ficou com dúvida? Fale no WhatsApp com quem conhece o app, não com um robô." },
+            { icone: "💬", titulo: "Suporte que responde rápido", texto: "Ficou com dúvida? Chame no WhatsApp: a Clara, nossa assistente, explica o app passo a passo. Problema técnico vai direto para a equipe." },
             { icone: "🔒", titulo: "Seus dados protegidos", texto: "Seguimos a LGPD. Os dados das suas clientes ficam guardados com segurança e nunca são vendidos." },
             { icone: "↩️", titulo: "Cancele quando quiser", texto: "Sem fidelidade e sem multa. Você cancela pela sua conta, sem precisar pedir para ninguém." },
           ].map((c) => (
@@ -851,7 +851,7 @@ export default function LandingPage() {
           </div>
           <div className="lp-duvida-card">
             <h3>Ainda tem alguma dúvida?</h3>
-            <p>Fale com a gente no WhatsApp. Quem responde é gente de verdade, geralmente em poucas horas.</p>
+            <p>Fale com a gente no WhatsApp. A Clara, nossa assistente virtual, responde em poucos minutos, das 8h às 22h.</p>
             <a href="https://wa.me/5531987428641?text=Ol%C3%A1!%20Tenho%20uma%20d%C3%BAvida%20sobre%20o%20Planner%20Organiza"
                className="lp-btn-primary" target="_blank" rel="noreferrer"
                onClick={() => rastrear("whatsapp", "Contact", { origem: "duvidas" })}>

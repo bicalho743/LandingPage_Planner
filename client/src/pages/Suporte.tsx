@@ -54,8 +54,8 @@ export default function Suporte() {
         <div className="lp-section-eyebrow">Suporte</div>
         <h1>Como podemos <em>ajudar?</em></h1>
         <p className="sup-intro">
-          Fale com a gente pelo WhatsApp ou por e-mail. Quem responde é gente de verdade, que conhece o app.
-          Respondemos em dias úteis, geralmente em poucas horas.
+          Fale com a gente pelo WhatsApp ou por e-mail. No WhatsApp, a Clara, nossa assistente virtual, responde em poucos minutos,
+          das 8h às 22h, e passa para a nossa equipe o que for problema técnico. Por e-mail, respondemos em dias úteis.
         </p>
 
         <div className="sup-contatos">
