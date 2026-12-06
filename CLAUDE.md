@@ -28,8 +28,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
 - **SEO (06/12):** `server/vite.ts` monta o HTML de cada endereço com título, descrição e `canonical` próprios (`PAGINAS`); endereço que não
   existe responde 404 com `noindex`. `client/public/robots.txt` e `sitemap.xml` (página nova → incluir no mapa). Página de conteúdo em HTML pronto
-  `client/public/quanto-cobrar-personal-organizer.html` (rota sem `.html`; botões com origem `site / seo / quanto_cobrar`). Falta a dona cadastrar o
-  domínio no Google Search Console e enviar o mapa. Relatório: planner-app/marketing/seo-2026-12-05.md.
+  `client/public/quanto-cobrar-personal-organizer.html` (rota sem `.html`; botões com origem `site / seo / quanto_cobrar`). Search Console (conta Google
+  pessoal da dona, propriedade de domínio, confirmada pela Cloudflare) e mapa enviados em 06/12; indexação pedida para / e /quanto-cobrar. Relatório: planner-app/marketing/seo-2026-12-05.md.
 - Branch `android-google-play` (botão do Google Play no Android) segue **fora da `main`**, esperando o sim da dona.
 
 ## Onde paramos antes (03/12/2026)
