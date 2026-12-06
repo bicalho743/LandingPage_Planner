@@ -25,7 +25,14 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Todos os botões de cadastro abrem as boas-vindas completas do app (decisão da dona, 25/11/2026).
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
-## Onde paramos (03/12/2026) — LER PRIMEIRO
+## Onde paramos (06/12/2026) — LER PRIMEIRO
+- **SEO (06/12):** `server/vite.ts` monta o HTML de cada endereço com título, descrição e `canonical` próprios (`PAGINAS`); endereço que não
+  existe responde 404 com `noindex`. `client/public/robots.txt` e `sitemap.xml` (página nova → incluir no mapa). Página de conteúdo em HTML pronto
+  `client/public/quanto-cobrar-personal-organizer.html` (rota sem `.html`; botões com origem `site / seo / quanto_cobrar`). Falta a dona cadastrar o
+  domínio no Google Search Console e enviar o mapa. Relatório: planner-app/marketing/seo-2026-12-05.md.
+- Branch `android-google-play` (botão do Google Play no Android) segue **fora da `main`**, esperando o sim da dona.
+
+## Onde paramos antes (03/12/2026)
 - **No ar em 03/12:** textos do cartão depois da proposta (sem "sem cartão"; a branch `claude/cartao-apos-proposta` já entrou na `main`), ligados
   junto com `CARTAO_APOS_PROPOSTA=1` no site. Se um for desligado, o outro volta também.
 - Ajustes da crítica à página: botão do topo e do fim "Criar minha proposta grátis" (visível sem rolar no celular), Cléo depois das telas reais e do vídeo,

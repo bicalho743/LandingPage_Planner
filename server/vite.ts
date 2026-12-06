@@ -79,25 +79,80 @@ export function serveStatic(app: Express) {
   // /assets tem o hash no nome (muda a cada build): pode ficar guardado 1 ano no navegador e no Cloudflare.
   // O resto (index.html, vídeos, imagens sem hash) segue revalidando a cada visita.
   app.use("/assets", express.static(path.join(distPath, "assets"), { immutable: true, maxAge: "1y", fallthrough: false }));
-  app.use(express.static(distPath));
+  // Página de conteúdo (HTML pronto, sem React): "Quanto cobrar como personal organizer". O endereço com .html leva ao oficial.
+  const QUANTO_COBRAR = "/quanto-cobrar-personal-organizer";
+  app.get(`${QUANTO_COBRAR}.html`, (req, res) => res.redirect(301, QUANTO_COBRAR + req.originalUrl.slice(req.path.length)));
+  app.get(QUANTO_COBRAR, (_req, res) => res.sendFile(path.resolve(distPath, "quanto-cobrar-personal-organizer.html")));
 
-  // Prévia de link (WhatsApp, Instagram, Facebook): os robôs não rodam o React, então leem as tags og:
-  // direto do HTML. A página /indique recebe título, descrição e imagem próprios.
+  app.get("/index.html", (req, res) => res.redirect(301, "/" + req.originalUrl.slice(req.path.length)));
+  // index: false: a página inicial também passa pela montagem abaixo (título e endereço oficial)
+  app.use(express.static(distPath, { index: false }));
+
+  // Cada endereço sai do servidor com título, descrição e endereço oficial próprios: o Google e as prévias de link
+  // (WhatsApp, Instagram, Facebook) leem o HTML antes do React rodar. Endereço que não existe responde 404 e pede ao
+  // Google para não guardar (antes devolvia a página inicial como se fosse válida).
   const indexPath = path.resolve(distPath, "index.html");
-  const htmlIndique = fs.readFileSync(indexPath, "utf-8")
-    .replace(/<title>[^<]*<\/title>/, "<title>Indique e ganhe 25% · Planner Organiza</title>")
-    .replace(/(<meta property="og:title" content=")[^"]*/, "$1Indique o Planner e ganhe 25% por 12 meses")
-    .replace(/(<meta property="og:description" content=")[^"]*/, "$1Programa de afiliadas: 25% de cada pagamento da indicada, por Pix todo mês. Quem usa o seu código ganha 10% off no plano anual.")
-    .replace(/(<meta property="og:url" content=")[^"]*/, "$1https://plannerorganiza.com.br/indique")
-    .replace(/(<meta property="og:image" content=")[^"]*/, "$1https://plannerorganiza.com.br/og-indique.jpg?v=1")
-    .replace(/(<meta property="og:image:secure_url" content=")[^"]*/, "$1https://plannerorganiza.com.br/og-indique.jpg?v=1")
-    .replace(/(<meta property="og:image:alt" content=")[^"]*/, "$1Programa de afiliadas do Planner Organiza: ganhe 25% por 12 meses");
-  app.get(/^\/indique\/?$/, (_req, res) => {
-    res.type("html").send(htmlIndique);
-  });
+  const base = fs.readFileSync(indexPath, "utf-8");
+  type Meta = { titulo: string; descricao: string; ogTitulo?: string; ogDescricao?: string; imagem?: string; imagemAlt?: string; indexar?: boolean };
+  const SITE = "https://plannerorganiza.com.br";
+  const montar = (caminho: string, m: Meta) => {
+    let html = base
+      .replace(/<title>[^<]*<\/title>/, `<title>${m.titulo}</title>`)
+      .replace(/(<meta name="description" content=")[^"]*/, `$1${m.descricao}`)
+      .replace(/(<meta property="og:title" content=")[^"]*/, `$1${m.ogTitulo || m.titulo}`)
+      .replace(/(<meta property="og:description" content=")[^"]*/, `$1${m.ogDescricao || m.descricao}`)
+      .replace(/(<meta property="og:url" content=")[^"]*/, `$1${SITE}${caminho}`);
+    if (m.imagem) {
+      html = html
+        .replace(/(<meta property="og:image" content=")[^"]*/, `$1${SITE}${m.imagem}`)
+        .replace(/(<meta property="og:image:secure_url" content=")[^"]*/, `$1${SITE}${m.imagem}`);
+    }
+    if (m.imagemAlt) html = html.replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${m.imagemAlt}`);
+    const extra = m.indexar === false
+      ? `<meta name="robots" content="noindex" />`
+      : `<link rel="canonical" href="${SITE}${caminho}" />`;
+    return html.replace("</head>", `    ${extra}
+  </head>`);
+  };
+  const PAGINAS: Record<string, Meta> = {
+    "/": {
+      titulo: "Planner Organiza: app para personal organizer com precificação e proposta em PDF",
+      descricao: "O app da personal organizer: calcule o valor da sua hora, monte a proposta em PDF com a sua marca e cuide de clientes, agenda e financeiro. A primeira proposta é grátis.",
+      ogTitulo: "Planner Organiza — o app da personal organizer",
+    },
+    "/planos": {
+      titulo: "Planos e preços · Planner Organiza",
+      descricao: "Planos do Planner Organiza, o app da personal organizer: mensal, trimestral e anual. A primeira proposta é grátis.",
+    },
+    "/indique": {
+      titulo: "Indique e ganhe 25% · Planner Organiza",
+      descricao: "Programa de afiliadas: 25% de cada pagamento da indicada, por Pix todo mês. Quem usa o seu código ganha 10% off no plano anual.",
+      ogTitulo: "Indique o Planner e ganhe 25% por 12 meses",
+      imagem: "/og-indique.jpg?v=1",
+      imagemAlt: "Programa de afiliadas do Planner Organiza: ganhe 25% por 12 meses",
+    },
+    "/indique/termos": {
+      titulo: "Termos do programa de afiliadas · Planner Organiza",
+      descricao: "Regras do programa de afiliadas do Planner Organiza: comissão, pagamento por Pix e prazos.",
+    },
+    "/suporte": {
+      titulo: "Suporte · Planner Organiza",
+      descricao: "Dúvidas sobre conta, planos, cobrança e uso do Planner Organiza, o app da personal organizer.",
+    },
+    "/excluir-conta": {
+      titulo: "Excluir conta · Planner Organiza",
+      descricao: "Como excluir a sua conta do Planner Organiza e os seus dados.",
+    },
+    "/registro": { titulo: "Planner Organiza", descricao: "Levando você para criar a sua conta.", indexar: false },
+  };
+  const prontas = new Map(Object.entries(PAGINAS).map(([c, m]) => [c, montar(c, m)]));
+  const naoEncontrada = montar("/", { titulo: "Página não encontrada · Planner Organiza", descricao: "Esta página não existe.", indexar: false });
 
   // fall through to index.html if the file doesn't exist
-  app.use("*", (_req, res) => {
-    res.sendFile(indexPath);
+  app.use("*", (req, res) => {
+    const caminho = req.originalUrl.split("?")[0].replace(/\/+$/, "") || "/";
+    const html = prontas.get(caminho);
+    if (html) return res.type("html").send(html);
+    res.status(404).type("html").send(naoEncontrada);
   });
 }
