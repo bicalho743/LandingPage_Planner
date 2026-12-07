@@ -801,7 +801,7 @@ export default function LandingPage() {
           <div className="lp-pricing-card featured lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
             <p className="lp-pricing-plan">✦ Melhor preço</p>
             <h3>Anual</h3>
-            <span className="lp-badge-popular">−33% · R$ 239 de economia no ano</span>
+            <span className="lp-badge-popular">−33% · R$ 238,90 de economia no ano</span>
             <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 479,90 por ano. Menos de R$ 1,35 por dia.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>39,99</p>
