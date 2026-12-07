@@ -203,15 +203,25 @@ function linkEntrar(direto = true) {
   return `${APP_URL}/?${q.toString()}`;
 }
 
+// Tela do celular do topo em 3 tamanhos (320, 440 e 585 px de largura): o celular baixa só o tamanho que precisa.
+// As versões menores ficam em client/public/telas/<nome>-320.webp e -440.webp.
+function telaLeve(nome: string) {
+  return {
+    src: `/telas/${nome}.webp`,
+    srcSet: `/telas/${nome}-320.webp 320w, /telas/${nome}-440.webp 440w, /telas/${nome}.webp 585w`,
+    sizes: "(max-width: 900px) 184px, 268px",
+  };
+}
+
 // Celular da boas-vindas: telas REAIS do app (conta de exemplo) passando sozinhas — preço, proposta e o dia
 function CelularAnimado() {
   return (
-    <div className="lp-cel lp-cel-real" aria-label="Telas reais do app Planner Organiza: preço de um projeto, propostas e o Início">
+    <div className="lp-cel lp-cel-real" role="img" aria-label="Telas reais do app Planner Organiza: preço de um projeto, propostas e o Início">
       <div className="lp-cel-notch" />
       <div className="lp-cel-tela">
-        <img className="r1" src="/telas/app_precificacao.webp" alt="" width={390} height={844} />
-        <img className="r2" src="/telas/app_propostas.webp" alt="" width={390} height={844} loading="lazy" />
-        <img className="r3" src="/telas/app_inicio.webp" alt="" width={390} height={844} loading="lazy" />
+        <img className="r1" {...telaLeve("app_precificacao")} alt="" width={390} height={844} />
+        <img className="r2" {...telaLeve("app_propostas")} alt="" width={390} height={844} loading="lazy" />
+        <img className="r3" {...telaLeve("app_inicio")} alt="" width={390} height={844} loading="lazy" />
       </div>
     </div>
   );

@@ -25,7 +25,9 @@
   --lp-dark: #0D1B2A;           /* navy do produto */
   --lp-text: #16283E;
   --lp-text-mid: #3A4E68;
-  --lp-text-light: #6B7C94;
+  --lp-text-light: #5B6B82;     /* cinza de texto (contraste 4,6:1 no creme) */
+  --ouro-texto: #80631A;        /* dourado para texto pequeno sobre o creme */
+  --ouro-titulo: #8A6D12;       /* dourado para títulos e logo sobre o creme */
   --lp-border: #E0DACB;
   --lp-shadow: rgba(13,27,42,0.10);
 }
@@ -112,7 +114,7 @@ button, .button {
   line-height: 1.2;
   margin-bottom: 1.25rem;
 }
-.lp-page h2 em { font-style: italic; color: var(--terracota); }
+.lp-page h2 em { font-style: italic; color: var(--ouro-titulo); }
 .lp-page h2 strong { font-weight: 600; }
 /* título principal com o tamanho de seção (Planos): um H1 por página para o Google, sem mudar o visual */
 .lp-page h1.lp-h1-como-h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; margin-bottom: 1.25rem; }
@@ -137,7 +139,7 @@ button, .button {
   color: var(--lp-dark); text-decoration: none;
   display: flex; align-items: center; gap: 0.5rem;
 }
-.lp-logo span { color: var(--terracota); }
+.lp-logo span { color: var(--ouro-titulo); }
 .lp-logo-icone { width: 34px; height: 34px; border-radius: 8px; flex: none; }
 
 .lp-nav { display: flex; align-items: center; gap: 2rem; }
@@ -193,7 +195,7 @@ button, .button {
 .lp-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
   font-size: 0.75rem; font-weight: 500; letter-spacing: 0.12em;
-  color: var(--terracota); text-transform: uppercase;
+  color: var(--ouro-texto); text-transform: uppercase;
   margin-bottom: 1.5rem;
 }
 .lp-eyebrow::before {
@@ -361,7 +363,7 @@ button, .button {
 .lp-section-eyebrow {
   display: inline-flex; align-items: center; gap: 0.5rem;
   font-size: 0.7rem; font-weight: 500; letter-spacing: 0.14em;
-  color: var(--terracota); text-transform: uppercase;
+  color: var(--ouro-texto); text-transform: uppercase;
   margin-bottom: 1rem;
 }
 .lp-section-sub {
@@ -763,12 +765,12 @@ button, .button {
 
 /* FOOTER */
 .lp-footer {
-  background: #080F1E; color: rgba(255,255,255,.35);
+  background: #080F1E; color: rgba(255,255,255,.6);
   padding: 3rem 5rem;
   display: flex; justify-content: space-between; align-items: center;
   font-size: 0.78rem;
 }
-.lp-footer a { color: rgba(255,255,255,.4); text-decoration: none; }
+.lp-footer a { color: rgba(255,255,255,.65); text-decoration: none; }
 .lp-footer a:hover { color: rgba(255,255,255,.8); }
 .lp-footer-links { display: flex; gap: 2rem; }
 .lp-footer-marca { display: flex; flex-direction: column; gap: 0.9rem; }
@@ -791,7 +793,6 @@ button, .button {
   box-shadow: 0 8px 24px rgba(37,211,102,.4);
   text-decoration: none; font-size: 1.5rem;
   transition: transform 0.2s, box-shadow 0.2s;
-  animation: lpPulse 2.5s infinite;
 }
 .lp-wa-float:hover {
   transform: scale(1.08);
@@ -811,9 +812,16 @@ button, .button {
   from { opacity: 0; transform: translateY(24px); }
   to   { opacity: 1; transform: translateY(0); }
 }
+/* Pulso do WhatsApp: anel por trás que cresce e some (só transform/opacity, leve para o celular). */
+.lp-wa-float::before {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; z-index: -1;
+  background: rgba(37,211,102,.45); animation: lpPulse 2.5s ease-out infinite;
+}
+.lp-wa-float:hover::before { animation: none; opacity: 0; }
 @keyframes lpPulse {
-  0%, 100% { box-shadow: 0 8px 24px rgba(37,211,102,.4); }
-  50%       { box-shadow: 0 8px 36px rgba(37,211,102,.6); }
+  0%   { transform: scale(1);    opacity: .6; }
+  70%  { transform: scale(1.35); opacity: 0; }
+  100% { transform: scale(1.35); opacity: 0; }
 }
 
 
@@ -1218,7 +1226,7 @@ ol.sup-passos { list-style: decimal; } ul.sup-passos { list-style: disc; }
 .dm-abas button { flex: 1; border: 0; background: none; padding: .5rem 0 .6rem; font-size: .66rem; color: #667085; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 2px; font-family: inherit; }
 .dm-abas button span { font-size: 1rem; }
 .dm-abas button.on { color: #0D1B2A; font-weight: 700; }
-.lp-footer-empresa { font-size: .72rem; opacity: .8; }
+.lp-footer-empresa { font-size: .72rem; }
 @media (max-width: 900px) {
   .dm-wrap { grid-template-columns: 1fr; gap: 2rem; }
   .dm-aparelho.celular { width: 100%; max-width: 340px; }
