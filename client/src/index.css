@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap');
+/* Montserrat vem de /fontes/fontes.css (no próprio site) */
 
 @tailwind base;
 @tailwind components;
@@ -114,6 +114,8 @@ button, .button {
 }
 .lp-page h2 em { font-style: italic; color: var(--terracota); }
 .lp-page h2 strong { font-weight: 600; }
+/* título principal com o tamanho de seção (Planos): um H1 por página para o Google, sem mudar o visual */
+.lp-page h1.lp-h1-como-h2 { font-size: clamp(2rem, 3.5vw, 3rem); line-height: 1.2; margin-bottom: 1.25rem; }
 
 /* HEADER */
 .lp-header {

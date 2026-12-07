@@ -83,6 +83,11 @@ export function serveStatic(app: Express) {
   const QUANTO_COBRAR = "/quanto-cobrar-personal-organizer";
   app.get(`${QUANTO_COBRAR}.html`, (req, res) => res.redirect(301, QUANTO_COBRAR + req.originalUrl.slice(req.path.length)));
   app.get(QUANTO_COBRAR, (_req, res) => res.sendFile(path.resolve(distPath, "quanto-cobrar-personal-organizer.html")));
+  // Privacidade e termos em HTML pronto no domínio principal (gerados por scripts/gerar_legais.py a partir do texto do sistema)
+  for (const nome of ["privacidade", "termos"]) {
+    app.get(`/${nome}.html`, (req, res) => res.redirect(301, `/${nome}` + req.originalUrl.slice(req.path.length)));
+    app.get(`/${nome}`, (_req, res) => res.sendFile(path.resolve(distPath, `${nome}.html`)));
+  }
 
   app.get("/index.html", (req, res) => res.redirect(301, "/" + req.originalUrl.slice(req.path.length)));
   // index: false: a página inicial também passa pela montagem abaixo (título e endereço oficial)
@@ -93,7 +98,10 @@ export function serveStatic(app: Express) {
   // Google para não guardar (antes devolvia a página inicial como se fosse válida).
   const indexPath = path.resolve(distPath, "index.html");
   const base = fs.readFileSync(indexPath, "utf-8");
-  type Meta = { titulo: string; descricao: string; ogTitulo?: string; ogDescricao?: string; imagem?: string; imagemAlt?: string; indexar?: boolean };
+  type Meta = { titulo: string; descricao: string; ogTitulo?: string; ogDescricao?: string; imagem?: string; imagemAlt?: string; indexar?: boolean; cabeca?: string };
+  // HTML pronto de cada página (scripts/prerender.mjs, feito no build): o Google e as IAs leem o texto sem rodar JavaScript
+  let preRender: Record<string, string> = {};
+  try { preRender = JSON.parse(fs.readFileSync(path.resolve(distPath, "prerender.json"), "utf-8")); } catch { /* sem o arquivo, segue sem */ }
   const SITE = "https://plannerorganiza.com.br";
   const montar = (caminho: string, m: Meta) => {
     let html = base
@@ -108,17 +116,43 @@ export function serveStatic(app: Express) {
         .replace(/(<meta property="og:image:secure_url" content=")[^"]*/, `$1${SITE}${m.imagem}`);
     }
     if (m.imagemAlt) html = html.replace(/(<meta property="og:image:alt" content=")[^"]*/, `$1${m.imagemAlt}`);
-    const extra = m.indexar === false
+    const extra = (m.indexar === false
       ? `<meta name="robots" content="noindex" />`
-      : `<link rel="canonical" href="${SITE}${caminho}" />`;
-    return html.replace("</head>", `    ${extra}
+      : `<link rel="canonical" href="${SITE}${caminho}" />`) + (m.cabeca || "");
+    const pronto = m.indexar === false ? undefined : preRender[caminho];
+    if (pronto) html = html.replace('<div id="root"></div>', () => `<div id="root">${pronto}</div>`);
+    return html.replace("</head>", () => `    ${extra}
   </head>`);
   };
+  // Home: a 1ª foto do topo começa a baixar junto com a página (antes só depois do JavaScript) e os dados da empresa e do
+  // app para o Google (preço do mensal e links das lojas).
+  const DADOS_HOME = {
+    "@context": "https://schema.org",
+    "@graph": [
+      { "@type": "Organization", "@id": `${SITE}/#empresa`, name: "Planner Organiza", url: `${SITE}/`,
+        logo: `${SITE}/icon-192.png`, email: "contato@candeiatec.com.br",
+        sameAs: ["https://www.instagram.com/plannerorganiza/",
+          "https://play.google.com/store/apps/details?id=com.plannerorganiza.app",
+          "https://apps.apple.com/br/app/planner-organiza/id6832855561"] },
+      { "@type": "SoftwareApplication", name: "Planner Organiza", url: `${SITE}/`, inLanguage: "pt-BR",
+        applicationCategory: "BusinessApplication", operatingSystem: "Android, iOS, Web",
+        description: "App da personal organizer: precificação, proposta em PDF com a sua marca, clientes, agenda e financeiro.",
+        publisher: { "@id": `${SITE}/#empresa` },
+        downloadUrl: ["https://play.google.com/store/apps/details?id=com.plannerorganiza.app",
+          "https://apps.apple.com/br/app/planner-organiza/id6832855561"],
+        offers: { "@type": "Offer", price: "59.90", priceCurrency: "BRL", url: `${SITE}/planos` } },
+    ],
+  };
+  const HOME_CABECA = `
+    <link rel="preload" as="image" href="/hero-closet-m.jpg" media="(max-width: 900px)" fetchpriority="high" />
+    <link rel="preload" as="image" href="/hero-closet.jpg" media="(min-width: 901px)" fetchpriority="high" />
+    <script type="application/ld+json">${JSON.stringify(DADOS_HOME)}</script>`;
   const PAGINAS: Record<string, Meta> = {
     "/": {
       titulo: "Planner Organiza: app para personal organizer com precificação e proposta em PDF",
       descricao: "O app da personal organizer: calcule o valor da sua hora, monte a proposta em PDF com a sua marca e cuide de clientes, agenda e financeiro. A primeira proposta é grátis.",
       ogTitulo: "Planner Organiza — o app da personal organizer",
+      cabeca: HOME_CABECA,
     },
     "/planos": {
       titulo: "Planos e preços · Planner Organiza",

@@ -36,10 +36,10 @@ export default function Planos() {
 
         <div style={{ textAlign: "center", marginBottom: "3rem" }}>
           <div className="lp-section-eyebrow">Planos</div>
-          <h2>
+          <h1 className="lp-h1-como-h2">
             Escolha como quer <em>investir</em>
             <br />no seu negócio
-          </h2>
+          </h1>
           <p className="lp-section-sub" style={{ margin: "0.75rem auto 0" }}>
             Acesso completo a tudo, em todos os planos. Use 7 dias grátis
             e cancele quando quiser.

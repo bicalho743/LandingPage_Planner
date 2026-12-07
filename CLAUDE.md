@@ -30,6 +30,11 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
   existe responde 404 com `noindex`. `client/public/robots.txt` e `sitemap.xml` (página nova → incluir no mapa). Página de conteúdo em HTML pronto
   `client/public/quanto-cobrar-personal-organizer.html` (rota sem `.html`; botões com origem `site / seo / quanto_cobrar`). Search Console (conta Google
   pessoal da dona, propriedade de domínio, confirmada pela Cloudflare) e mapa enviados em 06/12; indexação pedida para / e /quanto-cobrar. Relatório: planner-app/marketing/seo-2026-12-05.md.
+- **SEO, parte 2 (07/12):** HTML pronto (texto + um H1) de /, /planos, /indique, /indique/termos, /suporte e /excluir-conta, feito no `npm run build`
+  (`client/src/entry-server.tsx` + `scripts/prerender.mjs` → `dist/public/prerender.json`; `server/vite.ts` põe dentro do `#root`). Página nova do React:
+  incluir em `ROTAS` do prerender. /privacidade e /termos agora são páginas da landing (antes iam para o login do app): `scripts/gerar_legais.py`
+  copia o texto do PlannerOrganizer; **texto legal mudou lá → rodar de novo**. Fontes no próprio site (`client/public/fontes/`, sem Google Fonts).
+  Home com dados da empresa e do app (JSON-LD) e a 1ª foto do topo carregando junto com a página.
 - Branch `android-google-play` (botão do Google Play no Android) segue **fora da `main`**, esperando o sim da dona.
 
 ## Onde paramos antes (03/12/2026)

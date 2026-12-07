@@ -1,0 +1,6 @@
+/* Fontes no próprio site (antes vinham do Google Fonts e seguravam a página ~2 s). Só latim; arquivos variáveis
+   (um arquivo serve todos os pesos). Licença: SIL Open Font License. */
+@font-face { font-family: 'Cormorant Garamond'; font-style: normal; font-weight: 300 700; font-display: swap; src: url(/fontes/cormorant.woff2) format('woff2'); }
+@font-face { font-family: 'Cormorant Garamond'; font-style: italic; font-weight: 300 700; font-display: swap; src: url(/fontes/cormorant-italico.woff2) format('woff2'); }
+@font-face { font-family: 'DM Sans'; font-style: normal; font-weight: 100 1000; font-display: swap; src: url(/fontes/dmsans.woff2) format('woff2'); }
+@font-face { font-family: 'Montserrat'; font-style: normal; font-weight: 100 900; font-display: swap; src: url(/fontes/montserrat.woff2) format('woff2'); }
