@@ -38,7 +38,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - **Velocidade medida (07/12, PageSpeed celular):** nota 93 (antes 46), topo em 1,4 s (antes 6,2 s); SEO 100. Depois: zoom liberado no celular
   (sem `maximum-scale`), dourado de texto mais escuro no creme (`--ouro-texto` #80631A e `--ouro-titulo` #8A6D12; o `--terracota` segue nos botões),
   cinza `--lp-text-light` #5B6B82, rodapé mais legível, pulso do WhatsApp só com transform/opacity, telas do celular do topo em 320/440/585 px
-  (`telaLeve` em LandingPage.tsx; arquivos `-320`/`-440.webp`) e capa do tour em pé em 608x1080. O cache que o Google aponta é do Pixel e da Brevo (de fora, não dá para mudar).
+  (`telaLeve` em LandingPage.tsx; arquivos `-320`/`-440.webp`) e capa do tour em pé em 608x1080. O cache que o Google aponta é do Pixel e da Brevo (de fora, não dá para mudar). Medido de novo no ar: desempenho 96, acessibilidade 98, SEO 100.
 - Branch `android-google-play` (botão do Google Play no Android) segue **fora da `main`**, esperando o sim da dona.
 
 ## Onde paramos antes (03/12/2026)
