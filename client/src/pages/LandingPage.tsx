@@ -1,5 +1,6 @@
 import TelasReais from "@/components/TelasReais";
 import { useState, useEffect, useRef } from "react";
+import { tituloDoAnuncio } from "@shared/tituloAnuncio";
 
 // Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão)
 // e é lá que ficam login, trial, assinatura e todos os dados.
@@ -288,7 +289,9 @@ export default function LandingPage() {
     obs.observe(v);
     return () => obs.disconnect();
   }, []);
-  const tema = TEMAS[(origemDaVisita().tema || "").toLowerCase()];
+  // título: o do anúncio (utm_content da lista), depois o do tema, depois o geral
+  const tema = (typeof window !== "undefined" && tituloDoAnuncio(window.location.search))
+    || TEMAS[(origemDaVisita().tema || "").toLowerCase()];
   const [heroSubmitting, setHeroSubmitting] = useState(false);
   const [heroMsg, setHeroMsg] = useState("");
 

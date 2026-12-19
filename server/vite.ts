@@ -5,6 +5,7 @@ import { createServer as createViteServer, createLogger } from "vite";
 import { type Server } from "http";
 import viteConfig from "../vite.config";
 import { nanoid } from "nanoid";
+import { TITULOS_ANUNCIO } from "../shared/tituloAnuncio";
 
 const viteLogger = createLogger();
 
@@ -180,12 +181,16 @@ export function serveStatic(app: Express) {
     "/registro": { titulo: "Planner Organiza", descricao: "Levando você para criar a sua conta.", indexar: false },
   };
   const prontas = new Map(Object.entries(PAGINAS).map(([c, m]) => [c, montar(c, m)]));
+  // Home para quem vem de um anúncio da lista: o HTML já sai com o título dele (mesma marcação do React, para não piscar)
+  const homeDoAnuncio = new Map(Array.from(TITULOS_ANUNCIO, ([c, t]) => [c, prontas.get("/")!.replace(
+    /<h1 class="lp-bv-bordao">[\s\S]*?<\/h1>/, () => `<h1 class="lp-bv-bordao">${t.titulo} <em>${t.destaque}</em></h1>`)]));
   const naoEncontrada = montar("/", { titulo: "Página não encontrada · Planner Organiza", descricao: "Esta página não existe.", indexar: false });
 
   // fall through to index.html if the file doesn't exist
   app.use("*", (req, res) => {
     const caminho = req.originalUrl.split("?")[0].replace(/\/+$/, "") || "/";
-    const html = prontas.get(caminho);
+    const busca = req.originalUrl.split("?").slice(1).join("?");
+    const html = (caminho === "/" && homeDoAnuncio.get(new URLSearchParams(busca).get("utm_content") || "")) || prontas.get(caminho);
     if (html) return res.type("html").send(html);
     res.status(404).type("html").send(naoEncontrada);
   });

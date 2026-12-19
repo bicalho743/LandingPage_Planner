@@ -22,10 +22,13 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Fotos de fundo das seções: `client/public/secao-*.jpg` (Unsplash). Vídeos: `client/public/videos/` e o tour de
   1min30 (deitado e em pé).
 - Abertura do app: `preaquecerApp` (baixa os arquivos do app antes) e o aviso "Abrindo o seu Planner…" ao tocar.
-- Todos os botões de cadastro abrem as boas-vindas completas do app (decisão da dona, 25/11/2026).
+- Os botões de cadastro abrem o sistema direto na pergunta do nome (19/12/2026; antes abriam as boas-vindas de novo).
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
+- **19/12: título conforme o anúncio** (sim do dono). `shared/tituloAnuncio.ts`: 4 valores de `utm_content` trocam só o H1; sem ele ou com outro valor,
+  fica o geral. O servidor já manda o HTML com o título certo (`homeDoAnuncio` em `server/vite.ts`) e o React repete: mudou a marcação do H1 num,
+  mudar no outro, senão pisca. O valor do link nunca é escrito na página. Voltar: `git revert` do commit (antes: `01e21d9`).
 - **SEO (06/12):** `server/vite.ts` monta o HTML de cada endereço com título, descrição e `canonical` próprios (`PAGINAS`); endereço que não
   existe responde 404 com `noindex`. `client/public/robots.txt` e `sitemap.xml` (página nova → incluir no mapa). Página de conteúdo em HTML pronto
   `client/public/quanto-cobrar-personal-organizer.html` (rota sem `.html`; botões com origem `site / seo / quanto_cobrar`). Search Console (conta Google
