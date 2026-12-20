@@ -1,10 +1,11 @@
 import TelasReais from "@/components/TelasReais";
 import { useState, useEffect, useRef } from "react";
 import { tituloDoAnuncio } from "@shared/tituloAnuncio";
+import { abrirCadastroNaPagina } from "@/lib/cadastroNaPagina";
 
 // Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão)
 // e é lá que ficam login, trial, assinatura e todos os dados.
-const APP_URL = "https://app.plannerorganiza.com.br";
+const APP_URL = import.meta.env.VITE_APP_URL || "https://app.plannerorganiza.com.br";   // a variável é só para os testes no PC
 // App Android na Google Play. O referrer leva as UTMs da visita (o Play Console separa as
 // instalações por campanha); sem UTM fica utm_source=landing.
 const PLAY_BASE = "https://play.google.com/store/apps/details?id=com.plannerorganiza.app";
@@ -228,7 +229,7 @@ function CelularAnimado() {
   );
 }
 
-// Resposta na hora do toque: enquanto o app abre, a tela mostra "Abrindo o seu Planner…" (sem isso parecia travado)
+// Resposta na hora do toque: enquanto o app abre, a tela mostra "Abrindo seu cadastro…" (sem isso parecia travado)
 function mostrarAbrindo() {
   try { document.body.classList.add("lp-abrindo"); } catch (e) { /* sem efeito */ }
 }
@@ -240,25 +241,48 @@ if (typeof window !== "undefined") {
 // Baixa em segundo plano os arquivos do app (Streamlit): na primeira visita eram ~85 arquivos em duas levas antes da
 // 1ª tela. Com eles já no celular, o botão principal abre o app bem mais rápido. Só depois que a landing terminou de carregar,
 // e não em conexão econômica.
+// Tocou no botão: o que ainda estava baixando aqui para na hora (pararPreaquecer), senão o cadastro, que agora abre dentro desta
+// página, baixava os mesmos arquivos ao mesmo tempo e demorava mais na internet lenta.
+const preaquecimento = typeof AbortController !== "undefined" ? new AbortController() : null;
+function pararPreaquecer() { preaquecimento?.abort(); }
 function preaquecerApp() {
   const nav = navigator as any;
   if (nav.connection && (nav.connection.saveData || /2g/.test(nav.connection.effectiveType || ""))) return;
-  const ir = () => fetch("/api/app-assets").then((r) => r.json()).then((d) => {
+  const signal = preaquecimento?.signal;
+  const ir = () => fetch("/api/app-assets", { signal }).then((r) => r.json()).then((d) => {
     (d.arquivos || []).forEach((url: string) => {
-      const l = document.createElement("link");
-      l.rel = "prefetch";
-      l.href = url;   // sem crossorigin: assim o navegador reaproveita o arquivo quando o app abre (testado)
-      document.head.appendChild(l);
+      // no-cors e lido até o fim: assim o navegador guarda e reaproveita o arquivo quando o cadastro abre (testado)
+      fetch(url, { mode: "no-cors", priority: "low", signal } as RequestInit).then((r) => r.arrayBuffer()).catch(() => {});
     });
   }).catch(() => {});
   const w = window as any;
   (w.requestIdleCallback ? (cb: () => void) => w.requestIdleCallback(cb, { timeout: 4000 }) : (cb: () => void) => setTimeout(cb, 2500))(ir);
 }
 
+// cadastro_aberto: a pergunta do nome apareceu. Uma vez por visita (aba). Antes saía do site do cadastro, quando ele terminava de
+// abrir; agora sai daqui, no toque. Vai para o Pixel e para o GA do site do cadastro (onde já estava), com identificação própria.
+const GA_DO_CADASTRO = "G-E9KP3F40VT";
+function avisarCadastroAberto() {
+  try {
+    if (sessionStorage.getItem("po_cadastro_aberto")) return;
+    sessionStorage.setItem("po_cadastro_aberto", "1");
+  } catch (e) { /* sem armazenamento: segue */ }
+  const w = window as any;
+  const p = { ...origemDaVisita(), entrada: "pagina" };
+  const id = `cadastro_aberto.${Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
+  try { w.gtag && w.gtag("event", "cadastro_aberto", { ...p, send_to: GA_DO_CADASTRO }); } catch (e) { /* sem rastreamento */ }
+  try { w.fbq && w.fbq("trackCustom", "cadastro_aberto", p, { eventID: id }); } catch (e) { /* sem rastreamento */ }
+}
+
 function irParaCadastro(origem: string) {
   rastrear("cta_cadastro", "CliqueCadastro", { origem }, true);
-  mostrarAbrindo();
-  window.location.href = linkCadastro();
+  pararPreaquecer();
+  try {
+    abrirCadastroNaPagina({ link: linkCadastro(), aoAbrir: avisarCadastroAberto });
+  } catch (e) {   // navegador antigo: abre o cadastro na página inteira, como antes
+    mostrarAbrindo();
+    window.location.href = linkCadastro();
+  }
 }
 
 export default function LandingPage() {

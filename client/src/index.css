@@ -1428,7 +1428,7 @@ body.lp-abrindo::before {
   content: ""; position: fixed; inset: 0; z-index: 9998; background: rgba(13, 27, 42, .72); backdrop-filter: blur(3px);
 }
 body.lp-abrindo::after {
-  content: "Abrindo o seu Planner…"; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9999;
+  content: "Abrindo seu cadastro…"; position: fixed; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 9999;
   background: #fff; color: #0D1B2A; font-weight: 700; font-size: 1rem; padding: 48px 30px 20px; border-radius: 14px; text-align: center;
   box-shadow: 0 12px 40px rgba(0, 0, 0, .25); white-space: nowrap;
 }
@@ -1545,3 +1545,42 @@ body.lp-abrindo .lp-abrindo-giro { display: block; }
   .lp-cel-real .lp-cel-tela { aspect-ratio: auto; height: min(270px, 34vh); }
   .lp-hero.lp-hero-com-foto h1.lp-bv-bordao { font-size: clamp(1.75rem, 8.6vw, 2.2rem); line-height: 1.12; }
 }
+
+/* ── Pergunta do nome na própria página, com o cadastro carregando por trás (lib/cadastroNaPagina.ts).
+   Mesmo desenho da tela do cadastro, para a passagem não aparecer ── */
+html.cad-aberto, html.cad-aberto body { overflow: hidden; }
+html.cad-aberto #root { visibility: hidden; }
+.cad[hidden] { display: none; }
+.cad, .cad-cartao, .cad-quadro { position: fixed; inset: 0; width: 100%; height: 100%; }
+.cad { z-index: 9990; background: #fff; font-family: 'DM Sans', sans-serif; color: #0D1B2A; }
+.cad-quadro { border: 0; background: #F7F5F0; }
+.cad-cartao { box-sizing: border-box; overflow-y: auto; background: #fff; padding: 45px 20px 24px; }
+.cad-pronto .cad-cartao { display: none; }
+.cad-topo { display: flex; align-items: center; gap: 16px; margin-bottom: 22px; }
+.cad-voltar { flex: 0 0 44px; height: 44px; display: grid; place-items: center; border: 1px solid #D5D7DC; border-radius: 10px; background: #fff;
+  color: #0D1B2A; cursor: pointer; }
+.cad-barra { flex: 1; height: 6px; background: #ECE6D6; border-radius: 3px; }
+.cad-barra i { display: block; width: 6%; height: 100%; background: #C9A84C; border-radius: 3px; }
+.cad-ey { font-size: .72rem; letter-spacing: .14em; font-weight: 700; color: #80631A; text-transform: uppercase; }
+.cad-t { font-family: 'Cormorant Garamond', Georgia, serif; font-size: 1.9rem; line-height: 1.1; font-weight: 600; margin: 6px 0 14px; }
+.cad-t em { color: #80631A; }
+.cad-campo { width: 100%; box-sizing: border-box; min-height: 56px; border: 1px solid #E0DACB; border-radius: 16px; background: #fff; color: #16283E;
+  padding: 14px 16px; font: 400 1.2rem 'DM Sans', sans-serif; }
+.cad-campo::placeholder { color: #A9B4C2; opacity: 1; }
+.cad-campo:focus { outline: none; border-color: #B8942F; box-shadow: 0 0 0 3px rgba(184, 151, 60, .14); }
+.cad-balao { border: 1px solid #ECE6D6; border-radius: 16px 16px 16px 4px; padding: 12px 14px; font-size: .95rem; line-height: 1.6; margin: 22px 0 18px; }
+.cad-erro { color: #B42318; font-size: .92rem; margin: -6px 0 14px; }
+.cad-ok { width: 100%; min-height: 52px; border: 0; border-radius: 14px; background: #0D1B2A; color: #fff; font: 600 1rem 'DM Sans', sans-serif; cursor: pointer; }
+.cad-abrindo { display: none; align-items: center; justify-content: center; gap: 12px; min-height: 52px; font-weight: 700; }
+.cad-abrindo::before { content: ""; width: 18px; height: 18px; border: 3px solid #E7E2D6; border-top-color: #C9A84C; border-radius: 50%;
+  animation: lp-giro .8s linear infinite; }
+.cad-esperando .cad-ok { display: none; }
+.cad-esperando .cad-abrindo { display: flex; }
+@media (min-width: 481px) {
+  .cad { background: #F7F5F0; }
+  .cad-cartao { inset: 4vh auto auto 50%; transform: translateX(-50%); width: 520px; max-width: calc(100% - 32px); height: auto; max-height: 92vh;
+    padding: 32px; border: 1px solid #E0DACB; border-radius: 20px; box-shadow: 0 20px 60px rgba(13, 27, 53, .12); }
+  .cad::after { content: ""; position: fixed; inset: 0; z-index: -1; background: #F7F5F0; }
+  .cad:not(.cad-pronto) .cad-quadro { opacity: 0; }
+}
+@media (prefers-reduced-motion: reduce) { .cad-abrindo::before { animation-duration: 2.4s; } }
