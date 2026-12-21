@@ -28,9 +28,9 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
 - **21/12, 6h36, PUBLICADO com o sim do dono (`e2b12f8`):** a pergunta do nome abre na própria página e o cadastro carrega por trás (`client/src/lib/cadastroNaPagina.ts`, par do
   `utils/cadastro_na_pagina.py` do site). `cadastro_aberto` sai daqui, no toque. Voltar: `git revert e2b12f8` (primeiro aqui, depois o site). Falta testar em celular de verdade, no Instagram.
-- **21/12, Google Analytics (diagnóstico, nada mudado):** G-DNEQ1CZ89E (landing) e G-E9KP3F40VT (cadastro) dão 404 e não estão mais entre as propriedades ativas vistas. Em 29/06/2025 a propriedade
-  `planner-organizer-68a23` foi para a lixeira (exclusão definitiva em 35 dias), provável origem de um deles. Existe uma propriedade ativa e vazia, "PlannerOrganiza Principal"
-  (494966713, conta Produtos Digitais Solano, conta Google do dono), código **G-VNSQDY7WG2**, que responde. Conserto: trocar os códigos por ele nos dois repositórios. **Falta o sim do dono.**
+- **21/12, Google Analytics religado, PUBLICADO com o sim do dono (landing 7h48 `dfb1470`, site 7h49 `51ce616`):** os códigos antigos (G-DNEQ1CZ89E e G-E9KP3F40VT) davam 404. Página e cadastro
+  usam agora o mesmo código, **G-VNSQDY7WG2** (propriedade "PlannerOrganiza Principal", 494966713, conta Produtos Digitais Solano, conta Google do dono). Não há dados de antes de 21/12.
+  O site manda ao Google só o endereço limpo (utm, fbclid, cadastro, ref), sem `?email=` nem `?onb=` (`utils/rastreamento.py`); o Pixel da Meta não foi mexido e segue recebendo o endereço inteiro.
 - **19/12: título conforme o anúncio** (sim do dono). `shared/tituloAnuncio.ts`: 4 valores de `utm_content` trocam só o H1; sem ele ou com outro valor,
   fica o geral. O servidor já manda o HTML com o título certo (`homeDoAnuncio` em `server/vite.ts`) e o React repete: mudou a marcação do H1 num,
   mudar no outro, senão pisca. O valor do link nunca é escrito na página. Voltar: `git revert` do commit (antes: `01e21d9`).
