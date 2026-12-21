@@ -8,8 +8,7 @@ const APP_URL = "https://plannerorganiza.com.br";
 export default function Registro() {
   useEffect(() => {
     // Preserva o e-mail como lead antes de redirecionar (best-effort).
-    const params = new URLSearchParams(window.location.search);
-    const email = params.get("email") || localStorage.getItem("leadEmail");
+    const email = (window as any).poEmail || localStorage.getItem("leadEmail");
     if (email) {
       fetch("/api/leads", {
         method: "POST",

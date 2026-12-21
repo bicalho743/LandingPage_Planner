@@ -2,6 +2,27 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
+<!-- E-mail e códigos saem do endereço antes de qualquer medição (Pixel, Google). A mesma limpeza está no site: utils/endereco.py -->
+<script>
+(function (w, d) {
+  function poLimpo(e) {
+    var u = new URL(e), sujo = false;
+    Array.from(u.searchParams.entries()).forEach(function(x){
+      if (/^(e-?mail|onb|code|state|scope|authuser|hd|prompt|iss|token|session_id|nome|name|telefone|phone|whatsapp|cpf)$/i.test(x[0])
+          || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(x[1])) { u.searchParams.delete(x[0]); sujo = true; }
+    });
+    return sujo ? u.toString() : e;
+  }
+  try {
+    var limpo = poLimpo(w.location.href);
+    if (limpo !== w.location.href) w.history.replaceState(w.history.state, '', limpo);
+    if (d.referrer) {
+      var antes = poLimpo(d.referrer);
+      if (antes !== d.referrer) Object.defineProperty(d, 'referrer', {configurable: true, get: function(){ return antes; }});
+    }
+  } catch (e) {}
+})(window, document);
+</script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Quanto cobrar como personal organizer: hora, diária e projeto | Planner Organiza</title>
   <meta name="description" content="Aprenda a calcular o valor da sua hora, da diária e do projeto fechado de personal organizer, com exemplo passo a passo. Depois, monte a sua proposta grátis no Planner Organiza." />

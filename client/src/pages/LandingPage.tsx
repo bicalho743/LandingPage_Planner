@@ -183,9 +183,9 @@ function origemDaVisita(): Record<string, string> {
   } catch (e) { return atual; }
 }
 
-function linkCadastro(email?: string) {
+// o e-mail nunca vai no endereço: o Pixel e o Google mandam o endereço inteiro
+function linkCadastro() {
   const q = new URLSearchParams({ cadastro: "1", ...origemDaVisita() });
-  if (email) q.set("email", email);
   return `${APP_URL}/?${q.toString()}`;
 }
 
@@ -385,13 +385,12 @@ export default function LandingPage() {
         const data = await res.json().catch(() => ({}));
         throw new Error(data?.message || `Erro ${res.status}`);
       }
-      const capturedEmail = heroEmail;
-      localStorage.setItem("leadEmail", capturedEmail);
+      localStorage.setItem("leadEmail", heroEmail);
       setHeroEmail("");
       setHeroMsg("✅ Ótimo! Levando você para criar sua conta...");
       rastrear("generate_lead", "Lead", { origem: "hero" });
       mostrarAbrindo();
-      setTimeout(() => { window.location.href = linkCadastro(capturedEmail); }, 300);
+      setTimeout(() => { window.location.href = linkCadastro(); }, 300);
     } catch (err: any) {
       setHeroMsg("❌ " + (err?.message || "Ocorreu um erro. Tente novamente."));
     } finally {

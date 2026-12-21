@@ -26,6 +26,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
+- **21/12, PRONTO E NÃO PUBLICADO (branch `pixel-sem-email`, aqui e no site; espera o sim do dono):** e-mail e códigos saem do endereço e da página anterior no alto de `client/index.html` e de
+  `quanto-cobrar-personal-organizer.html`, antes das medições (par do `utils/endereco.py` do site). O e-mail do campo do topo não vai mais no link do cadastro.
 - **21/12, PUBLICADO com o sim do dono (site 15h35 `7e81783`; landing 15h37 `c64251f`):** quem já tem conta aberta ou respostas guardadas não vê a pergunta do nome de novo
   (cookies `po_volta` e `po_nome`, em `cadastroNaPagina.ts`); no computador a pergunta ocupa a tela inteira, como no app; evento `tela_nome` só no Google. Desfazer: `git revert 7e81783` (site) e `git revert c64251f` (landing). Falta: cadastro real por e-mail e pelo Google.
 - **21/12, 6h36, PUBLICADO com o sim do dono (`e2b12f8`):** a pergunta do nome abre na própria página e o cadastro carrega por trás (`client/src/lib/cadastroNaPagina.ts`, par do

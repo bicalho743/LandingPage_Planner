@@ -28,6 +28,28 @@
     <link rel="preload" href="/fontes/dmsans.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fontes/cormorant.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="/fontes/fontes.css" />
+    <!-- E-mail e códigos saem do endereço antes de qualquer medição (Pixel, Google). A mesma limpeza está no site: utils/endereco.py -->
+    <script>
+    (function (w, d) {
+      try { w.poEmail = new URLSearchParams(w.location.search).get('email') || ''; } catch (e) {}   // só para /registro
+      function poLimpo(e) {
+        var u = new URL(e), sujo = false;
+        Array.from(u.searchParams.entries()).forEach(function(x){
+          if (/^(e-?mail|onb|code|state|scope|authuser|hd|prompt|iss|token|session_id|nome|name|telefone|phone|whatsapp|cpf)$/i.test(x[0])
+              || /[^\s@]+@[^\s@]+\.[^\s@]+/.test(x[1])) { u.searchParams.delete(x[0]); sujo = true; }
+        });
+        return sujo ? u.toString() : e;
+      }
+      try {
+        var limpo = poLimpo(w.location.href);
+        if (limpo !== w.location.href) w.history.replaceState(w.history.state, '', limpo);
+        if (d.referrer) {
+          var antes = poLimpo(d.referrer);
+          if (antes !== d.referrer) Object.defineProperty(d, 'referrer', {configurable: true, get: function(){ return antes; }});
+        }
+      } catch (e) {}
+    })(window, document);
+    </script>
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
     new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
