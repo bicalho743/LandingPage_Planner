@@ -26,6 +26,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
+- **21/12, tarde, NÃO PUBLICADO, espera o "sim" (branch `nome-repetido` aqui e no PlannerOrganizer; o site sobe ANTES):** quem já tem conta aberta ou respostas guardadas não vê a pergunta do nome de novo
+  (cookies `po_volta` e `po_nome`, em `cadastroNaPagina.ts`); no computador a pergunta ocupa a tela inteira, como no app; evento `tela_nome` só no Google.
 - **21/12, 6h36, PUBLICADO com o sim do dono (`e2b12f8`):** a pergunta do nome abre na própria página e o cadastro carrega por trás (`client/src/lib/cadastroNaPagina.ts`, par do
   `utils/cadastro_na_pagina.py` do site). `cadastro_aberto` sai daqui, no toque. Voltar: `git revert e2b12f8` (primeiro aqui, depois o site). Falta testar em celular de verdade, no Instagram.
 - **21/12, Google Analytics religado, PUBLICADO com o sim do dono (landing 7h48 `dfb1470`, site 7h49 `51ce616`):** os códigos antigos (G-DNEQ1CZ89E e G-E9KP3F40VT) davam 404. Página e cadastro

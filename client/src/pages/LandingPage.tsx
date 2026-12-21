@@ -273,11 +273,20 @@ function avisarCadastroAberto() {
   try { w.fbq && w.fbq("trackCustom", "cadastro_aberto", p, { eventID: id }); } catch (e) { /* sem rastreamento */ }
 }
 
+// a primeira tela da sequência (as outras saem do site do cadastro, com o mesmo formato): só no Google, uma vez por visita
+function avisarPerguntaDoNome() {
+  try {
+    if (sessionStorage.getItem("po_tela_nome")) return;
+    sessionStorage.setItem("po_tela_nome", "1");
+  } catch (e) { /* sem armazenamento: segue */ }
+  try { (window as any).gtag?.("event", "tela_nome", { tela: "nome", onde: "pagina" }); } catch (e) { /* sem rastreamento */ }
+}
+
 function irParaCadastro(origem: string) {
   rastrear("cta_cadastro", "CliqueCadastro", { origem }, true);
   pararPreaquecer();
   try {
-    abrirCadastroNaPagina({ link: linkCadastro(), aoAbrir: avisarCadastroAberto });
+    abrirCadastroNaPagina({ link: linkCadastro(), aoAbrir: avisarCadastroAberto, aoPerguntar: avisarPerguntaDoNome });
   } catch (e) {   // navegador antigo: abre o cadastro na página inteira, como antes
     mostrarAbrindo();
     window.location.href = linkCadastro();
