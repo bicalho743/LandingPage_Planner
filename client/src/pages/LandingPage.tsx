@@ -260,8 +260,7 @@ function preaquecerApp() {
 }
 
 // cadastro_aberto: a pergunta do nome apareceu. Uma vez por visita (aba). Antes saía do site do cadastro, quando ele terminava de
-// abrir; agora sai daqui, no toque. Vai para o Pixel e para o GA do site do cadastro (onde já estava), com identificação própria.
-const GA_DO_CADASTRO = "G-E9KP3F40VT";
+// abrir; agora sai daqui, no toque. Vai para o Pixel, com identificação própria, e para o GA (a mesma propriedade do site do cadastro).
 function avisarCadastroAberto() {
   try {
     if (sessionStorage.getItem("po_cadastro_aberto")) return;
@@ -270,7 +269,7 @@ function avisarCadastroAberto() {
   const w = window as any;
   const p = { ...origemDaVisita(), entrada: "pagina" };
   const id = `cadastro_aberto.${Array.from(crypto.getRandomValues(new Uint8Array(12)), (b) => b.toString(16).padStart(2, "0")).join("")}`;
-  try { w.gtag && w.gtag("event", "cadastro_aberto", { ...p, send_to: GA_DO_CADASTRO }); } catch (e) { /* sem rastreamento */ }
+  try { w.gtag && w.gtag("event", "cadastro_aberto", p); } catch (e) { /* sem rastreamento */ }
   try { w.fbq && w.fbq("trackCustom", "cadastro_aberto", p, { eventID: id }); } catch (e) { /* sem rastreamento */ }
 }
 

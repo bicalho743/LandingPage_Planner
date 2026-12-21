@@ -21,7 +21,7 @@ Preferred communication style: Simple, everyday language.
 - **Code Splitting**: Lazy-loaded routes with React.lazy/Suspense
 - **Path Aliases**: `@/` maps to `client/src/`, `@shared/` maps to `shared/`
 - **Source Location**: All frontend code lives in `client/src/`
-- **Analytics**: Google Tag Manager, Google Analytics (G-DNEQ1CZ89E), Meta Pixel, and Brevo tracking are embedded in `client/index.html`
+- **Analytics**: Google Tag Manager, Google Analytics (G-VNSQDY7WG2), Meta Pixel, and Brevo tracking are embedded in `client/index.html`
 
 ### Backend
 - **Framework**: Express.js running on Node.js
@@ -124,6 +124,6 @@ The app distinguishes between development and production via `NODE_ENV`. Key env
 
 ### Analytics & Tracking
 - Google Tag Manager (GTM-MWS7DRR3)
-- Google Analytics 4 (G-DNEQ1CZ89E)
+- Google Analytics 4 (G-VNSQDY7WG2)
 - Meta/Facebook Pixel (654529850558184)
 - Brevo client-side tracking
