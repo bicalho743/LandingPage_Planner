@@ -26,15 +26,15 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
-- **21/12, PRONTO E NÃO PUBLICADO (branch `pixel-sem-email`, aqui e no site; espera o sim do dono):** e-mail e códigos saem do endereço e da página anterior no alto de `client/index.html` e de
-  `quanto-cobrar-personal-organizer.html`, antes das medições (par do `utils/endereco.py` do site). O e-mail do campo do topo não vai mais no link do cadastro.
+- **21/12, PUBLICADO com o sim do dono às 16h13 (landing `5f2576b`; site `6495f56`):** e-mail e códigos saem do endereço e da página anterior no alto de `client/index.html` e de
+  `quanto-cobrar-personal-organizer.html`, antes das medições (par do `utils/endereco.py` do site). O e-mail do campo do topo não vai mais no link do cadastro. Desfazer: `git revert 6495f56` (site) e `git revert 5f2576b` (landing).
 - **21/12, PUBLICADO com o sim do dono (site 15h35 `7e81783`; landing 15h37 `c64251f`):** quem já tem conta aberta ou respostas guardadas não vê a pergunta do nome de novo
   (cookies `po_volta` e `po_nome`, em `cadastroNaPagina.ts`); no computador a pergunta ocupa a tela inteira, como no app; evento `tela_nome` só no Google. Desfazer: `git revert 7e81783` (site) e `git revert c64251f` (landing). Falta: cadastro real por e-mail e pelo Google.
 - **21/12, 6h36, PUBLICADO com o sim do dono (`e2b12f8`):** a pergunta do nome abre na própria página e o cadastro carrega por trás (`client/src/lib/cadastroNaPagina.ts`, par do
   `utils/cadastro_na_pagina.py` do site). `cadastro_aberto` sai daqui, no toque. Voltar: `git revert e2b12f8` (primeiro aqui, depois o site). Falta testar em celular de verdade, no Instagram.
 - **21/12, Google Analytics religado, PUBLICADO com o sim do dono (landing 7h48 `dfb1470`, site 7h49 `51ce616`):** os códigos antigos (G-DNEQ1CZ89E e G-E9KP3F40VT) davam 404. Página e cadastro
   usam agora o mesmo código, **G-VNSQDY7WG2** (propriedade "PlannerOrganiza Principal", 494966713, conta Produtos Digitais Solano, conta Google do dono). Não há dados de antes de 21/12.
-  O site manda ao Google só o endereço limpo (utm, fbclid, cadastro, ref), sem `?email=` nem `?onb=` (`utils/rastreamento.py`); o Pixel da Meta não foi mexido e segue recebendo o endereço inteiro.
+  O site manda ao Google só o endereço limpo (utm, fbclid, cadastro, ref), sem `?email=` nem `?onb=` (`utils/rastreamento.py`); o Pixel da Meta passou a receber o endereço limpo às 16h13 de 21/12 (item acima).
 - **19/12: título conforme o anúncio** (sim do dono). `shared/tituloAnuncio.ts`: 4 valores de `utm_content` trocam só o H1; sem ele ou com outro valor,
   fica o geral. O servidor já manda o HTML com o título certo (`homeDoAnuncio` em `server/vite.ts`) e o React repete: mudou a marcação do H1 num,
   mudar no outro, senão pisca. O valor do link nunca é escrito na página. Voltar: `git revert` do commit (antes: `01e21d9`).
