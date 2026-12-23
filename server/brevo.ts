@@ -71,6 +71,11 @@ export async function sendTransactionalEmail(
         name: "PlannerOrganiza",
         email: "contato@plannerorganiza.com.br" // Email verificado no Brevo
       },
+      // A caixa contato@plannerorganiza.com.br não é lida: respostas vão para a Candeia Tec.
+      replyTo: {
+        name: "Equipe Planner Organiza",
+        email: "contato@candeiatec.com.br"
+      },
       subject: subject,
       htmlContent: htmlContent,
       textContent: textContent
