@@ -68,10 +68,9 @@ export async function sendTransactionalEmail(
     const sendSmtpEmail = {
       to: [{email: to}],
       sender: {
-        name: "PlannerOrganiza",
-        email: "contato@plannerorganiza.com.br" // Email verificado no Brevo
+        name: "Equipe Planner Organiza",
+        email: "contato@candeiatec.com.br" // domínio candeiatec.com.br autenticado no Brevo
       },
-      // A caixa contato@plannerorganiza.com.br não é lida: respostas vão para a Candeia Tec.
       replyTo: {
         name: "Equipe Planner Organiza",
         email: "contato@candeiatec.com.br"
