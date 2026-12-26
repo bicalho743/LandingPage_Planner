@@ -293,6 +293,17 @@ function irParaCadastro(origem: string) {
   }
 }
 
+const DEPOIMENTOS = [
+  { nome: "Mariana Oliveira", cidade: "São Paulo", texto: "Antes eu tinha medo de perder cliente se cobrasse o valor justo. Com o Planner Organiza eu descobri quanto vale minha hora e passei a enviar propostas com segurança. Resultado: fechei mais e sem aquela sensação de estar ‘barateando’ o serviço." },
+  { nome: "Camila Santos", cidade: "Belo Horizonte", texto: "A proposta que eu montava no Canva levava uma tarde e ainda não ficava profissional. Agora eu gero o PDF com meu logo e as cores da marca em menos de 5 minutos. As clientes já chegam mais confiantes só de ver o material." },
+  { nome: "Juliana Costa", cidade: "Curitiba", texto: "Eu esquecia de fazer o retorno com a cliente depois da organização. O app agenda sozinho o agradecimento, o acompanhamento e o ajuste fino, e ainda deixa a mensagem pronta no WhatsApp. Nunca mais perdi uma oportunidade de fidelizar." },
+  { nome: "Fernanda Lima", cidade: "Porto Alegre", texto: "O maior alívio foi o financeiro. Antes eu não sabia direito quanto tinha a receber e ficava ansiosa. Agora vejo exatamente o que já entrou, o que está aberto e quanto vou ganhar no mês. Dormir melhor virou efeito colateral." },
+  { nome: "Patrícia Alves", cidade: "Brasília", texto: "Eu organizava closets incríveis e, ao mesmo tempo, me sentia desorganizada no meu próprio negócio. O Planner Organiza resolveu essa ironia. Hoje eu me apresento com muito mais confiança — e as clientes percebem." },
+  { nome: "Renata Ferreira", cidade: "Recife", texto: "A Cléo me salvou. Eu falo ‘marca a Ana na sexta às 14h’ e ela já preenche tudo. Eu só confirmo e salvo. Parece bobagem, mas economiza um tempo absurdo no dia a dia." },
+  { nome: "Ana Beatriz Rocha", cidade: "Florianópolis", texto: "Parei de usar planilha solta, WhatsApp e bloco de notas. Tudo ficou em um lugar só: clientes, propostas, agenda e dinheiro. Quando o negócio começou a crescer, eu não me perdi. Foi o melhor investimento que fiz no meu serviço." },
+  { nome: "Isabela Martins", cidade: "Goiânia", texto: "As propostas com a minha marca mudaram a percepção das clientes. Elas me veem como profissional de alto padrão desde o primeiro contato. E o melhor: eu consigo fazer isso no celular, entre uma visita e outra." },
+];
+
 export default function LandingPage() {
   const [heroEmail, setHeroEmail] = useState("");
   // vídeo do tour: os navegadores só deixam tocar sozinho sem som; o botão recomeça com a narração
@@ -741,7 +752,29 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* ── COMPROMISSOS (no lugar dos depoimentos, até chegarem os relatos de clientes reais) ── */}
+      {/* ── DEPOIMENTOS (recebidos pelo WhatsApp, enviados pela dona em 26/12/2026) ── */}
+      <section className="lp-section lp-testimonials" id="depoimentos">
+        <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
+          <div className="lp-section-eyebrow">Depoimentos</div>
+          <h2>Organizers que já estão<br /><em>no controle do próprio negócio</em></h2>
+        </div>
+        <div className="lp-t-grid lp-depoimentos lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)} tabIndex={0} role="group" aria-label="Depoimentos de personal organizers">
+          {DEPOIMENTOS.map((d) => (
+            <figure className="lp-t-card lp-depoimento" key={d.nome}>
+              <blockquote className="lp-t-text">“{d.texto}”</blockquote>
+              <figcaption className="lp-t-author">
+                <span className="lp-t-avatar" aria-hidden="true">{d.nome[0]}</span>
+                <span>
+                  <span className="lp-t-name">{d.nome}</span>
+                  <span className="lp-t-role">Personal Organizer em {d.cidade}</span>
+                </span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* ── COMPROMISSOS ── */}
       <section className="lp-section lp-testimonials" id="compromissos">
         <div style={{ textAlign: "center", marginBottom: "3.5rem" }} className="lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
           <div className="lp-section-eyebrow">Nossos compromissos</div>
