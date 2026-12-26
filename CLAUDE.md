@@ -57,7 +57,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - **No ar em 03/12:** textos do cartão depois da proposta (sem "sem cartão"; a branch `claude/cartao-apos-proposta` já entrou na `main`), ligados
   junto com `CARTAO_APOS_PROPOSTA=1` no site. Se um for desligado, o outro volta também.
 - Ajustes da crítica à página: botão do topo e do fim "Criar minha proposta grátis" (visível sem rolar no celular), Cléo depois das telas reais e do vídeo,
-  título dos planos "Cobre o preço certo e trabalhe como a profissional que você já é". Sem urgência falsa. Faltam depoimentos reais (a dona junta).
+  título dos planos "Cobre o preço certo e trabalhe como a profissional que você já é". Sem urgência falsa. Depoimentos publicados em 26/12 (`DEPOIMENTOS` em LandingPage.tsx; carrossel no celular).
 - A dona apagou o projeto no Neon (03/12). Faltam só as variáveis que sobraram no Render desta página (manter `BREVO_API_KEY`).
 - **A página não tem mais banco, login nem pagamento próprios** (no ar em 02/12). Saíram o Neon, o Firebase, os webhooks antigos do Stripe e
   as rotas de conta. Motivo: `/api/admin/users` estava aberto, sem senha. Contas e planos ficam só no PlannerOrganizer.
