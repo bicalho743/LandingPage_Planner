@@ -1,6 +1,6 @@
 import { useLocation } from "wouter";
 
-// Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão).
+// Aplicação principal — a conta é criada lá (primeira proposta sem cartão; 7 dias de Pro com cartão).
 const APP_URL = "https://plannerorganiza.com.br";
 
 export default function Planos() {
@@ -41,8 +41,8 @@ export default function Planos() {
             <br />no seu negócio
           </h1>
           <p className="lp-section-sub" style={{ margin: "0.75rem auto 0" }}>
-            Acesso completo a tudo, em todos os planos. Use 7 dias grátis
-            e cancele quando quiser.
+            Acesso completo a tudo, em todos os planos. Use tudo por 7 dias
+            antes de pagar e cancele quando quiser.
           </p>
         </div>
 
@@ -53,7 +53,7 @@ export default function Planos() {
             <p className="lp-pricing-desc">Sem fidelidade. Assine, use e cancele quando quiser.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>59,90</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Clientes e propostas ilimitados</li>
@@ -65,7 +65,7 @@ export default function Planos() {
               <li>App Android e iPhone + acesso web</li>
             </ul>
             <button className="lp-btn-plan outline" onClick={irParaApp}>
-              Começar grátis
+              Testar por 7 dias
             </button>
           </div>
           <div className="lp-pricing-card">
@@ -75,7 +75,7 @@ export default function Planos() {
             <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 149,90 a cada 3 meses. R$ 30 a menos por trimestre.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>49,97</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Tudo do plano Mensal</li>
@@ -88,7 +88,7 @@ export default function Planos() {
               <li>App Android e iPhone + acesso web</li>
             </ul>
             <button className="lp-btn-plan outline" onClick={irParaApp}>
-              Começar grátis
+              Testar por 7 dias
             </button>
           </div>
           <div className="lp-pricing-card featured">
@@ -98,7 +98,7 @@ export default function Planos() {
             <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 479,90 por ano. Menos de R$ 1,35 por dia.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>39,99</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Tudo do plano Mensal</li>
@@ -111,7 +111,7 @@ export default function Planos() {
               <li>App Android e iPhone + acesso web</li>
             </ul>
             <button className="lp-btn-plan solid" onClick={irParaApp}>
-              Começar grátis por 7 dias
+              Testar por 7 dias
             </button>
           </div>
         </div>
@@ -120,8 +120,8 @@ export default function Planos() {
           textAlign: "center", marginTop: "2.5rem",
           color: "var(--lp-text-light)", fontSize: "0.85rem",
         }}>
-          🔒 Pagamento seguro via Stripe · A conta e a primeira proposta são
-          grátis; os 7 dias grátis do plano começam com o cartão.
+          🔒 Pagamento seguro via Stripe · A conta e a primeira proposta não
+          pedem cartão; os 7 dias de teste do plano começam com ele.
         </p>
       </div>
     </div>

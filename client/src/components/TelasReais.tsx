@@ -111,7 +111,7 @@ export default function TelasReais({ aoCadastrar, aoRastrear }: Props) {
         <div className="dm-dica">{passo.dica}</div>
         <div className="dm-acoes">
           <button className="lp-btn-primary" onClick={() => { aoRastrear("demo_cadastro", "DemoCadastro", {}, true); aoCadastrar("demo"); }}>
-            Gostei, quero começar grátis
+            Gostei, quero começar
           </button>
           {ativo < PASSOS.length - 1 && <button className="dm-recomecar" onClick={() => abrir(ativo + 1)}>Próximo passo</button>}
         </div>

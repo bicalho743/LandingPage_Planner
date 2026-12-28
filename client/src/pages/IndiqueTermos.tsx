@@ -37,7 +37,7 @@ export default function IndiqueTermos() {
         <h2 id="quem">1. Quem pode participar</h2>
         <ul>
           <li>Pessoas maiores de 18 anos, com CPF e chave Pix em seu próprio nome.</li>
-          <li>É preciso ter uma conta no Planner Organiza (criar a conta é grátis). Não é preciso ser assinante.</li>
+          <li>É preciso ter uma conta no Planner Organiza (criar a conta não tem custo). Não é preciso ser assinante.</li>
           <li>Cada pessoa pode ter apenas uma inscrição como afiliada. Cada CPF e cada chave Pix só podem estar em uma inscrição.</li>
         </ul>
 
@@ -73,8 +73,8 @@ export default function IndiqueTermos() {
           <li>A comissão vale para os pagamentos feitos durante <b>12 meses</b>, contados do primeiro pagamento da indicada. Depois disso, ela continua cliente, mas não gera mais comissão.</li>
           <li>Valem os planos mensal, trimestral e anual, inclusive as renovações dentro desses 12 meses.</li>
           <li>Só contam pagamentos em <b>reais (R$)</b>. Assinaturas pagas em outra moeda pelas lojas não geram comissão.</li>
-          <li>O período de teste grátis (7 dias) não gera comissão, porque não há pagamento.</li>
-          <li>A indicada não ganha dias extras de teste: o teste grátis é de 7 dias para todo mundo.</li>
+          <li>O período de teste (7 dias) não gera comissão, porque não há pagamento.</li>
+          <li>A indicada não ganha dias extras de teste: o teste é de 7 dias para todo mundo.</li>
         </ul>
 
         <h2 id="desconto">4.1. Desconto para a indicada</h2>
@@ -109,7 +109,7 @@ export default function IndiqueTermos() {
           <li>Indicar a si mesma, usar outra conta sua ou criar contas falsas para gerar comissão.</li>
           <li>Anunciar no Google, Meta ou em qualquer plataforma usando o nome "Planner Organiza" (ou parecido) como palavra-chave, nome de anúncio ou de página.</li>
           <li>Se passar pelo Planner Organiza, pela Tâmara ou pela equipe, ou criar perfis, sites e e-mails que pareçam oficiais.</li>
-          <li>Prometer descontos, dias grátis extras, recursos ou preços diferentes dos oficiais (o único desconto é o do item 4.1).</li>
+          <li>Prometer descontos, dias extras de teste, recursos ou preços diferentes dos oficiais (o único desconto é o do item 4.1).</li>
           <li>Enviar spam ou mensagens em massa para pessoas que não pediram.</li>
           <li>Usar conteúdo enganoso, ofensivo ou que desrespeite a lei.</li>
         </ul>

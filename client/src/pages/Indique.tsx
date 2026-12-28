@@ -32,7 +32,7 @@ const CANAIS = [
     titulo: "No site (computador ou navegador do celular)",
     passos: [
       "Ela abre o seu link: plannerorganiza.com.br/?ref=SEUCODIGO.",
-      "Clica em \"Comece grátis\" (ou em \"Entrar\" e depois \"Criar conta grátis\").",
+      "Clica em \"Criar minha proposta\" (ou em \"Entrar\" e depois \"Criar conta\").",
       "A conta já nasce ligada a você, sem digitar nada.",
     ],
     nota: "Se o link não ligar, ela ainda pode digitar o seu código em Indique e ganhe, em até 7 dias depois de criar a conta.",
@@ -60,9 +60,9 @@ const CANAIS = [
 ];
 
 const PERGUNTAS = [
-  { q: "Preciso ser cliente do Planner?", a: "Você precisa de uma conta, que é onde ficam o seu link, o painel e as comissões. Criar a conta é grátis; você não precisa assinar para indicar." },
+  { q: "Preciso ser cliente do Planner?", a: "Você precisa de uma conta, que é onde ficam o seu link, o painel e as comissões. Criar a conta não tem custo; você não precisa assinar para indicar." },
   { q: "Quanto eu ganho exatamente?", a: "25% do valor líquido de cada pagamento da indicada, durante 12 meses contados do primeiro pagamento dela. Valor líquido é o que sobra depois da taxa do cartão (site) ou da taxa da loja (App Store e Google Play)." },
-  { q: "A indicada ganha algum desconto?", a: "Sim: 10% de desconto no plano anual (R$ 429,90 por ano em vez de R$ 479,90), enquanto mantiver a assinatura. É o melhor argumento para ela usar o seu link ou digitar o seu código. O teste grátis continua de 7 dias, como para todo mundo. No site o desconto já vale; nos apps do iPhone e do Android, chega na próxima versão." },
+  { q: "A indicada ganha algum desconto?", a: "Sim: 10% de desconto no plano anual (R$ 429,90 por ano em vez de R$ 479,90), enquanto mantiver a assinatura. É o melhor argumento para ela usar o seu link ou digitar o seu código. O teste continua de 7 dias, como para todo mundo. No site o desconto já vale; nos apps do iPhone e do Android, chega na próxima versão." },
   { q: "Quando eu recebo?", a: "Cada comissão fica liberada 30 dias depois do pagamento da indicada (o prazo de reembolso). Todo mês, no início do mês, pagamos por Pix quem tem R$ 50 ou mais liberados. O que for menor fica acumulando para o mês seguinte." },
   { q: "E se a indicada pedir reembolso?", a: "A comissão daquele pagamento é cancelada, se ainda não tiver sido paga. As outras continuam valendo." },
   { q: "E se ela esquecer de digitar o código no app?", a: "No site, ela pode informar o código em Indique e ganhe em até 7 dias depois de criar a conta. Depois disso, ou se ela já estiver ligada a outra afiliada, não dá para trocar." },
@@ -133,10 +133,10 @@ export default function Indique() {
 
         <h2 className="ind-h2">Como funciona</h2>
         <ol className="ind-passos">
-          <li><b>Inscreva-se</b><span>Crie a sua conta grátis (ou entre) e vá em <em>Indique e ganhe</em>. Informe nome, CPF e chave Pix e escolha o seu código.</span></li>
+          <li><b>Inscreva-se</b><span>Crie a sua conta (ou entre) e vá em <em>Indique e ganhe</em>. Informe nome, CPF e chave Pix e escolha o seu código.</span></li>
           <li><b>Aguarde a aprovação</b><span>A equipe do Planner confere a inscrição. Aprovada, o seu link e o seu código aparecem no painel, como <code>plannerorganiza.com.br/?ref=TAMARA</code>.</span></li>
           <li><b>Divulgue</b><span>Mande o link no direct, no WhatsApp, nos stories, no grupo de organizers. No celular, peça para ela digitar o seu código no app.</span></li>
-          <li><b>Ela testa e assina com desconto</b><span>A indicada testa grátis por 7 dias e, se escolher o plano anual, paga 10% a menos. Cada pagamento dela, por 12 meses, gera comissão para você.</span></li>
+          <li><b>Ela testa e assina com desconto</b><span>A indicada testa por 7 dias e, se escolher o plano anual, paga 10% a menos. Cada pagamento dela, por 12 meses, gera comissão para você.</span></li>
           <li><b>Você recebe por Pix</b><span>A comissão é liberada 30 dias após o pagamento e paga no início de cada mês, a partir de R$ 50.</span></li>
         </ol>
 

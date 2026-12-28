@@ -3,7 +3,7 @@ import { useState, useEffect, useRef } from "react";
 import { tituloDoAnuncio } from "@shared/tituloAnuncio";
 import { abrirCadastroNaPagina } from "@/lib/cadastroNaPagina";
 
-// Aplicação principal — a conta é criada lá (primeira proposta grátis; 7 dias de Pro com cartão)
+// Aplicação principal — a conta é criada lá (primeira proposta sem cartão; 7 dias de Pro com cartão)
 // e é lá que ficam login, trial, assinatura e todos os dados.
 const APP_URL = import.meta.env.VITE_APP_URL || "https://app.plannerorganiza.com.br";   // a variável é só para os testes no PC
 // App Android na Google Play. O referrer leva as UTMs da visita (o Play Console separa as
@@ -132,7 +132,7 @@ const PASSOS = [
     itens: ["Lucro do mês e valores a receber", "DAS e limite do MEI acompanhados", "Relatórios do período"],
     alt: "Financeiro do app com receitas, despesas e lucro do mês" },
 ];
-// "Começar grátis" abre direto a criação de conta no app; o e-mail digitado aqui vai junto
+// "Testar por 7 dias" abre direto a criação de conta no app; o e-mail digitado aqui vai junto
 // (montado por linkCadastro, com o tema do anúncio e as UTMs da visita)
 
 // Tema do anúncio (?tema=retorno...): a landing repete a promessa do anúncio no título.
@@ -432,7 +432,7 @@ export default function LandingPage() {
     },
     {
       q: "Como funciona o período de teste?",
-      a: "Criar a conta e fazer a sua primeira proposta, com PDF, é grátis e não pede cartão. Para usar o sistema completo, você escolhe um plano, cadastra o cartão e tem 7 dias grátis. A data e o valor da primeira cobrança aparecem antes de confirmar, e nada é cobrado se você cancelar até lá.",
+      a: "Criar a conta e fazer a sua primeira proposta, com PDF, não tem custo e não pede cartão. Para usar o sistema completo, você escolhe um plano, cadastra o cartão e tem 7 dias para testar antes da primeira cobrança. A data e o valor da primeira cobrança aparecem antes de confirmar, e nada é cobrado se você cancelar até lá.",
     },
     {
       q: "Posso personalizar as propostas com meu logo?",
@@ -487,8 +487,8 @@ export default function LandingPage() {
           ) : (
             <h1 className="lp-bv-bordao">A casa delas em <em>ordem</em>.<br />O seu negócio <em>também</em>.</h1>
           )}
-          <p className="lp-bv-prova">Preço, proposta e clientes num lugar só · <b>comece grátis</b></p>
-          <button className="lp-btn-primary lp-bv-continuar" onClick={() => irParaCadastro("hero")}>Criar minha proposta grátis</button>
+          <p className="lp-bv-prova">Preço, proposta e clientes num lugar só.</p>
+          <button className="lp-btn-primary lp-bv-continuar" onClick={() => irParaCadastro("hero")}>Criar minha proposta</button>
           <a className="lp-bv-entrar" href={`${APP_URL}/?entrar=1`}
              onClick={(e) => { rastrear("entrar", "CliqueEntrar", { origem: "hero" }, true); e.currentTarget.href = linkEntrar(); mostrarAbrindo(); }}>
             Já tem conta? <b>Entrar</b>
@@ -783,7 +783,7 @@ export default function LandingPage() {
         </div>
         <div className="lp-t-grid">
           {[
-            { icone: "🗓️", titulo: "Primeira proposta grátis", texto: "Depois, use tudo por 7 dias grátis. Se não for para você, é só cancelar antes do fim: nada é cobrado." },
+            { icone: "🗓️", titulo: "Primeira proposta sem cartão", texto: "Depois, use tudo por 7 dias antes de pagar. Se não for para você, é só cancelar antes do fim: nada é cobrado." },
             { icone: "💬", titulo: "Suporte que responde rápido", texto: "Ficou com dúvida? Chame no WhatsApp: a Clara, nossa assistente, explica o app passo a passo. Problema técnico vai direto para a equipe." },
             { icone: "🔒", titulo: "Seus dados protegidos", texto: "Seguimos a LGPD. Os dados das suas clientes ficam guardados com segurança e nunca são vendidos." },
             { icone: "↩️", titulo: "Cancele quando quiser", texto: "Sem fidelidade e sem multa. Você cancela pela sua conta, sem precisar pedir para ninguém." },
@@ -812,7 +812,7 @@ export default function LandingPage() {
           <h2>Cobre o preço certo e trabalhe como<br /><em>a profissional que você já é</em></h2>
           <p className="lp-section-sub" style={{ margin: "0 auto" }}>
             Acesso completo em todos os planos. A diferença está só no compromisso e no quanto você economiza.
-            Faça a primeira proposta grátis e use tudo por 7 dias antes de pagar.
+            Faça a primeira proposta sem cartão e use tudo por 7 dias antes de pagar.
           </p>
         </div>
         <div className="lp-pricing-grid tres">
@@ -823,7 +823,7 @@ export default function LandingPage() {
             <p className="lp-pricing-desc">Sem fidelidade. Assine, use e cancele quando quiser.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>59,90</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Clientes e propostas ilimitados</li>
@@ -835,7 +835,7 @@ export default function LandingPage() {
               <li>Cléo, agenda por voz <span className="lp-previa">Prévia</span></li>
             </ul>
             <button className="lp-btn-plan outline" onClick={() => irParaCadastro("plano_mensal")}>
-              Começar grátis
+              Testar por 7 dias
             </button>
           </div>
 
@@ -847,7 +847,7 @@ export default function LandingPage() {
             <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 149,90 a cada 3 meses. R$ 30 a menos por trimestre.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>49,97</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Tudo do plano Mensal</li>
@@ -860,7 +860,7 @@ export default function LandingPage() {
               <li>Cléo, agenda por voz <span className="lp-previa">Prévia</span></li>
             </ul>
             <button className="lp-btn-plan outline" onClick={() => irParaCadastro("plano_trimestral")}>
-              Começar grátis
+              Testar por 7 dias
             </button>
           </div>
 
@@ -872,7 +872,7 @@ export default function LandingPage() {
             <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 479,90 por ano. Menos de R$ 1,35 por dia.</p>
             <div className="lp-price-row">
               <p className="lp-price-val"><sup>R$</sup>39,99</p>
-              <p className="lp-price-period">por mês · 7 dias grátis</p>
+              <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
               <li>Tudo do plano Mensal</li>
@@ -885,13 +885,13 @@ export default function LandingPage() {
               <li>Cléo, agenda por voz <span className="lp-previa">Prévia</span></li>
             </ul>
             <button className="lp-btn-plan solid" onClick={() => irParaCadastro("plano_anual")}>
-              Começar grátis por 7 dias
+              Testar por 7 dias
             </button>
           </div>
         </div>
 
         <div className="lp-sem-risco lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
-          <strong>7 dias grátis.</strong> Use o Planner completo com as suas clientes reais e cancele antes do fim se não quiser continuar.
+          <strong>7 dias para testar.</strong> Use o Planner completo com as suas clientes reais e cancele antes do fim se não quiser continuar.
           Depois, você também cancela quando quiser, sem multa e sem fidelidade.
         </div>
         <p className="lp-conta">Faça a conta: um orçamento a mais fechado no ano já paga o plano anual inteiro.</p>
@@ -909,7 +909,7 @@ export default function LandingPage() {
             </p>
             <BotoesApp origem="secao_baixar" claro />
             <p className="lp-baixar-nota">
-              Baixe grátis na Google Play ou na App Store e entre com a mesma conta do computador.
+              Baixe na Google Play ou na App Store e entre com a mesma conta do computador.
             </p>
           </div>
           <img className="lp-baixar-img" src="/app-celulares.webp" width="670" height="564" loading="lazy"
@@ -957,11 +957,11 @@ export default function LandingPage() {
         <h2>Pronta para se sentir<br />profissional de verdade?</h2>
         <p>
           Organize o seu negócio com o mesmo cuidado que você dedica aos espaços das suas clientes.
-          Comece hoje: a sua primeira proposta é grátis.
+          Comece hoje: a sua primeira proposta não pede cartão.
         </p>
         <div className="lp-footer-cta-actions">
           <button className="lp-btn-white" onClick={() => irParaCadastro("rodape")}>
-            Criar minha proposta grátis
+            Criar minha proposta
           </button>
           <BotoesApp origem="rodape" claro />
           <a href="https://wa.me/5531987428641" className="lp-btn-outline-white" target="_blank" rel="noreferrer">

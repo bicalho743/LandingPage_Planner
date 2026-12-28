@@ -84,7 +84,7 @@ PAGINAS = [
     ("privacidade", politica_privacidade,
      "Quais dados o Planner Organiza trata, para quê, com quem são compartilhados e como pedir acesso ou exclusão."),
     ("termos", termos_de_uso,
-     "Termos de uso do Planner Organiza: conta, teste grátis, assinatura, cancelamento e responsabilidades."),
+     "Termos de uso do Planner Organiza: conta, período de teste, assinatura, cancelamento e responsabilidades."),
 ]
 
 for nome, modulo, descricao in PAGINAS:

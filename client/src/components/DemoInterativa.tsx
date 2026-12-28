@@ -117,7 +117,7 @@ export default function DemoInterativa({ aoCadastrar, aoRastrear }: Props) {
         <div className="dm-dica">{tudoFeito ? "Pronto! Você viu o caminho todo, da cliente ao sinal no caixa." : PASSOS[ativo].dica}</div>
         <div className="dm-acoes">
           <button className="lp-btn-primary" onClick={() => { aoRastrear("demo_cadastro", "DemoCadastro", {}, true); aoCadastrar("demo"); }}>
-            Gostei, quero começar grátis
+            Gostei, quero começar
           </button>
           <button className="dm-recomecar" onClick={recomecar}>Recomeçar</button>
         </div>

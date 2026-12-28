@@ -151,13 +151,13 @@ export function serveStatic(app: Express) {
   const PAGINAS: Record<string, Meta> = {
     "/": {
       titulo: "Planner Organiza: app para personal organizer com precificação e proposta em PDF",
-      descricao: "O app da personal organizer: calcule o valor da sua hora, monte a proposta em PDF com a sua marca e cuide de clientes, agenda e financeiro. A primeira proposta é grátis.",
+      descricao: "O app da personal organizer: calcule o valor da sua hora, monte a proposta em PDF com a sua marca e cuide de clientes, agenda e financeiro. A primeira proposta não pede cartão.",
       ogTitulo: "Planner Organiza — o app da personal organizer",
       cabeca: HOME_CABECA,
     },
     "/planos": {
       titulo: "Planos e preços · Planner Organiza",
-      descricao: "Planos do Planner Organiza, o app da personal organizer: mensal, trimestral e anual. A primeira proposta é grátis.",
+      descricao: "Planos do Planner Organiza, o app da personal organizer: mensal, trimestral e anual. A primeira proposta não pede cartão.",
     },
     "/indique": {
       titulo: "Indique e ganhe 25% · Planner Organiza",
