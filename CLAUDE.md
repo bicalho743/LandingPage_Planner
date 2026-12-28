@@ -26,7 +26,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
-- **28/12: "grátis" fora de todas as páginas: PRONTO, NÃO PUBLICADO (ramo `sem-gratis`; espera o sim do dono).** Botões "Criar minha proposta" e "Testar por 7 dias".
+- **28/12: "grátis" fora de todas as páginas: PUBLICADO em 28/12, 14h36, com o sim do dono (`b931bf2`).** Botões "Criar minha proposta" e "Testar por 7 dias".
   Termos e privacidade gerados do texto novo do PlannerOrganizer (publicar juntos). Os vídeos do tour ainda terminam com "Teste grátis por 7 dias".
 - **21/12, PUBLICADO com o sim do dono às 16h13 (landing `5f2576b`; site `6495f56`):** e-mail e códigos saem do endereço e da página anterior no alto de `client/index.html` e de
   `quanto-cobrar-personal-organizer.html`, antes das medições (par do `utils/endereco.py` do site). O e-mail do campo do topo não vai mais no link do cadastro. Desfazer: `git revert 6495f56` (site) e `git revert 5f2576b` (landing).
