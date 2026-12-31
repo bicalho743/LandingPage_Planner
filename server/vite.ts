@@ -141,7 +141,7 @@ export function serveStatic(app: Express) {
         publisher: { "@id": `${SITE}/#empresa` },
         downloadUrl: ["https://play.google.com/store/apps/details?id=com.plannerorganiza.app",
           "https://apps.apple.com/br/app/planner-organiza/id6832855561"],
-        offers: { "@type": "Offer", price: "59.90", priceCurrency: "BRL", url: `${SITE}/planos` } },
+        offers: { "@type": "Offer", price: "29.90", priceCurrency: "BRL", url: `${SITE}/planos` } },
     ],
   };
   const HOME_CABECA = `

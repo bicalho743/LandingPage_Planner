@@ -822,7 +822,7 @@ export default function LandingPage() {
             <h3>Mensal</h3>
             <p className="lp-pricing-desc">Sem fidelidade. Assine, use e cancele quando quiser.</p>
             <div className="lp-price-row">
-              <p className="lp-price-val"><sup>R$</sup>59,90</p>
+              <p className="lp-price-val"><sup>R$</sup>29,90</p>
               <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
@@ -843,10 +843,10 @@ export default function LandingPage() {
           <div className="lp-pricing-card lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
             <p className="lp-pricing-plan">Equilíbrio</p>
             <h3>Trimestral</h3>
-            <span className="lp-badge-desconto">−17%</span>
-            <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 149,90 a cada 3 meses. R$ 30 a menos por trimestre.</p>
+            <span className="lp-badge-desconto">−11%</span>
+            <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 79,90 a cada 3 meses. R$ 9,80 a menos por trimestre.</p>
             <div className="lp-price-row">
-              <p className="lp-price-val"><sup>R$</sup>49,97</p>
+              <p className="lp-price-val"><sup>R$</sup>26,63</p>
               <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
@@ -868,10 +868,10 @@ export default function LandingPage() {
           <div className="lp-pricing-card featured lp-reveal" ref={(el) => addRevealRef(el, revealIdx++)}>
             <p className="lp-pricing-plan">✦ Melhor preço</p>
             <h3>Anual</h3>
-            <span className="lp-badge-popular">−33% · R$ 239 de economia no ano</span>
-            <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 479,90 por ano. Menos de R$ 1,35 por dia.</p>
+            <span className="lp-badge-popular">−44% · R$ 158,90 de economia no ano</span>
+            <p className="lp-pricing-desc" style={{ marginTop: "0.75rem" }}>R$ 199,90 por ano. Menos de R$ 0,55 por dia.</p>
             <div className="lp-price-row">
-              <p className="lp-price-val"><sup>R$</sup>39,99</p>
+              <p className="lp-price-val"><sup>R$</sup>16,66</p>
               <p className="lp-price-period">por mês · 7 dias de teste</p>
             </div>
             <ul className="lp-features-list">
