@@ -26,6 +26,8 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 - Como as telas reais e o vídeo são gerados: PlannerOrganizer/scripts/telas_reais/LEIAME.md.
 
 ## Onde paramos (06/12/2026) — LER PRIMEIRO
+- **31/12: preços novos em todas as páginas, PUBLICADO com o sim do dono (`d9fa267`):** mensal R$ 29,90, trimestral R$ 79,90, anual R$ 199,90 (indicada R$ 179,90).
+  Também no preço que o Google lê (`server/vite.ts`). Desfazer: `git revert d9fa267` (junto com o site, `0a9dae2`).
 - **28/12: "grátis" fora de todas as páginas: PUBLICADO em 28/12, 14h36, com o sim do dono (`b931bf2`).** Botões "Criar minha proposta" e "Testar por 7 dias".
   Termos e privacidade gerados do texto novo do PlannerOrganizer (publicar juntos). Os vídeos do tour ainda terminam com "Teste grátis por 7 dias".
 - **21/12, PUBLICADO com o sim do dono às 16h13 (landing `5f2576b`; site `6495f56`):** e-mail e códigos saem do endereço e da página anterior no alto de `client/index.html` e de
@@ -75,7 +77,7 @@ Trabalho no PC: ver bicalho743/meu-enxoval-em-dia/docs/CLAUDE-NO-PC.md
 
 ## Onde paramos antes (26/11/2026)
 - Tudo publicado na `main` (igual à branch `claude/dreamy-bohr-1tib91`). Nada em andamento.
-- Planos na página já com os preços de 23/11/2026: mensal R$ 59,90, trimestral R$ 149,90 e anual R$ 479,90.
+- Planos na página com os preços de 23/11/2026 (trocados em 31/12): mensal R$ 59,90, trimestral R$ 149,90 e anual R$ 479,90.
   (O README ainda cita os antigos R$ 39,90 / R$ 199,90: vale o código.)
 - Páginas /indique e /indique/termos (programa de afiliadas, 25% por 12 meses) estão no ar.
 - **Remetente dos e-mails (pendente):** a branch `claude/remetente-candeiatec` (fora da `main`) troca o remetente de
